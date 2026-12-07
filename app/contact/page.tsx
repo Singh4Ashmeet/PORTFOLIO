@@ -14,12 +14,17 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <section className="pt-28 md:pt-32">
-      <div className="container-page border-b border-border pb-10">
+      <div className="container-page border-b border-border pb-12">
         <MotionReveal>
           <SectionLabel>{"//"} Contact</SectionLabel>
-          <h1 className="font-editorial mt-4 text-4xl font-semibold tracking-tight text-white md:text-6xl">
-            Get in touch
+          <h1 className="font-editorial mt-4 max-w-4xl text-4xl font-semibold leading-[1.02] tracking-tight text-white md:text-6xl">
+            Let&apos;s build something{" "}
+            <span className="text-accent">reliable</span> together.
           </h1>
+          <p className="mt-5 max-w-xl text-sm leading-[1.85] text-secondary md:text-base">
+            Open to backend engineering, AI systems, and software engineering
+            collaborations. Reach out via the form or any direct channel below.
+          </p>
         </MotionReveal>
       </div>
 

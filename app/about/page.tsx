@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { AchievementBadge } from "@/components/about/AchievementBadge";
+import { EngineeringPrinciples } from "@/components/about/EngineeringPrinciples";
 import { LeadershipTimeline } from "@/components/about/LeadershipTimeline";
 import { SkillsGrid } from "@/components/about/SkillsGrid";
 import { WordReveal } from "@/components/about/WordReveal";
@@ -74,6 +75,8 @@ export default function AboutPage() {
       </section>
 
       <SkillsGrid />
+
+      <EngineeringPrinciples />
 
       <section className="container-page section-y border-t border-border">
         <MotionReveal className="grid gap-10 lg:grid-cols-[260px_1fr]">
@@ -171,20 +174,36 @@ export default function AboutPage() {
       <section className="container-page pb-20">
         <MotionReveal className="grid gap-10 border-t border-border pt-16 lg:grid-cols-[260px_1fr]">
           <div>
-            <SectionLabel>Languages</SectionLabel>
+            <SectionLabel>{"//"} Interests &amp; Languages</SectionLabel>
             <h2 className="font-editorial mt-5 text-3xl font-semibold leading-tight text-white md:text-4xl">
-              Spoken languages
+              Focus &amp; background
             </h2>
           </div>
-          <div className="flex flex-wrap items-center gap-3 self-center">
-            {profile.languages.map((language) => (
-              <span
-                key={language}
-                className="rounded-button border border-white/10 bg-surface/60 px-5 py-2.5 font-mono text-sm text-white"
-              >
-                {language}
-              </span>
-            ))}
+          <div className="grid gap-8 sm:grid-cols-2">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
+                Technical Focus
+              </p>
+              <p className="mt-3 text-sm leading-[1.8] text-secondary">
+                AI engineering, LLM applications, conversational agents, AI
+                security pipelines, and distributed market-data systems.
+              </p>
+            </div>
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
+                Spoken Languages
+              </p>
+              <div className="mt-3 flex flex-wrap items-center gap-2.5">
+                {profile.languages.map((language) => (
+                  <span
+                    key={language}
+                    className="rounded-button border border-white/10 bg-surface/60 px-4 py-2 font-mono text-xs text-white"
+                  >
+                    {language}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
         </MotionReveal>
       </section>
