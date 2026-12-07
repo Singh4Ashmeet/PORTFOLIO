@@ -2,10 +2,16 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { MagneticWrapper } from "@/components/ui/MagneticWrapper";
 import { profile } from "@/lib/data";
 
 export function Footer() {
+  const pathname = usePathname();
+  if (pathname === "/") {
+    return null;
+  }
+
   return (
     <footer className="relative overflow-hidden border-t border-white/[0.08] bg-background print:hidden">
       <motion.div
