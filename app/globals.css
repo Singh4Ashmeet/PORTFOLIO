@@ -794,6 +794,20 @@ body {
 }
 
 @media (max-width: 800px) {
+  .cover-title {
+    max-width: 92vw;
+    font-size: clamp(3.25rem, 16.6vw, 6.5rem);
+    letter-spacing: -0.12em;
+  }
+
+  .page-intro h1 {
+    max-width: 100%;
+    font-size: clamp(3.35rem, 16.5vw, 6rem);
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 800px) {
   .project-story .project-visual {
     min-height: 0;
   }
