@@ -39,6 +39,12 @@ export function Footer() {
                 {item.label}
               </Link>
             ))}
+            <Link
+              href="/certifications"
+              className="trace-link w-fit hover:text-white"
+            >
+              Certifications
+            </Link>
           </nav>
           <div className="grid gap-3 text-sm text-secondary">
             {profile.socials.map((item) => (

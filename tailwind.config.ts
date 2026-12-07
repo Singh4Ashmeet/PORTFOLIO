@@ -20,12 +20,12 @@ const config: Config = {
         success: "var(--color-success)",
         border: "var(--color-border)",
         "border-hover": "var(--color-border-hover)",
-        white: "#ffffff",
+        white: "#f5f2eb",
       },
       borderRadius: {
         button: "9999px",
-        card: "16px",
-        panel: "12px",
+        card: "12px",
+        panel: "8px",
       },
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "-apple-system", "sans-serif"],

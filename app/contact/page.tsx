@@ -11,28 +11,16 @@ export const metadata: Metadata = {
     "Contact Ashmeet Singh for hiring, collaboration, open source or other inquiries.",
 };
 
-const marqueeItems = Array(6).fill("open to work") as string[];
-
 export default function ContactPage() {
   return (
     <section className="pt-28 md:pt-32">
-      <div className="container-page">
+      <div className="container-page border-b border-border pb-10">
         <MotionReveal>
-          <SectionLabel>{">"} contact — uplink</SectionLabel>
+          <SectionLabel>Contact</SectionLabel>
+          <h1 className="mt-4 text-4xl font-bold tracking-tight text-white md:text-6xl">
+            Get in touch
+          </h1>
         </MotionReveal>
-      </div>
-
-      <div
-        className="mt-6 overflow-hidden border-y border-border py-4"
-        aria-hidden="true"
-      >
-        <div className="marquee-track flex w-max gap-8 whitespace-nowrap font-mono text-xl font-bold uppercase tracking-[0.1em] text-accent md:text-2xl">
-          {[...marqueeItems, ...marqueeItems].map((item, index) => (
-            <span key={index} className="flex items-center gap-8">
-              {item} <span className="text-muted">•</span>
-            </span>
-          ))}
-        </div>
       </div>
 
       <div className="container-page section-y grid gap-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-20">
@@ -41,11 +29,9 @@ export default function ContactPage() {
         </MotionReveal>
 
         <MotionReveal delay={0.08} className="lg:pt-2">
-          <h1 className="font-mono text-3xl font-bold uppercase leading-tight tracking-tight text-white md:text-5xl">
-            Build signal,
-            <br />
-            <span className="text-accent">not noise</span>
-          </h1>
+          <h2 className="text-3xl font-bold tracking-tight text-white md:text-4xl">
+            Build signal, <span className="text-accent">not noise.</span>
+          </h2>
           <p className="mt-5 max-w-md text-sm leading-[1.85] text-secondary">
             Use the form or direct links for hiring, collaboration, open source,
             or other inquiries.

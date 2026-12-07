@@ -156,7 +156,7 @@ export function CaseStudyLayout({
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center justify-between rounded-button bg-white px-5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-background transition hover:bg-secondary"
+                  className="inline-flex min-h-11 items-center justify-between rounded-button bg-white px-5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-background transition hover:bg-accent hover:text-white"
                 >
                   View on GitHub
                   <Github className="h-4 w-4" aria-hidden="true" />

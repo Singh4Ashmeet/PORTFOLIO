@@ -139,7 +139,7 @@ export function ContactForm() {
           "mt-10 inline-flex min-h-12 items-center justify-center gap-3 rounded-button border px-7 font-mono text-[12px] font-bold uppercase tracking-[0.14em] transition active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60",
           isSuccess
             ? "border-white/40 bg-white/10 text-white"
-            : "border-white bg-white text-background hover:bg-secondary",
+            : "border-white bg-white text-background hover:border-accent hover:bg-accent hover:text-white",
         )}
         disabled={loading}
       >

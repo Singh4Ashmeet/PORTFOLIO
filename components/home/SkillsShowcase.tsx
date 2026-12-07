@@ -9,7 +9,6 @@ import {
   Wrench,
   type LucideIcon,
 } from "lucide-react";
-import { springItem, staggerGroup } from "@/components/motion/variants";
 import { MotionReveal } from "@/components/ui/Motion";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { TechTag } from "@/components/ui/TechTag";
@@ -27,69 +26,60 @@ export function SkillsShowcase() {
   const entries = Object.entries(skills);
 
   return (
-    <section
-      id="skills"
-      className="section-y border-b border-border bg-background/50"
-    >
+    <section id="skills" className="section-y border-b border-border">
       <div className="container-page">
-        <MotionReveal className="mb-12 grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
+        <MotionReveal className="mb-12 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
-            <SectionLabel>Technical Stack</SectionLabel>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight text-white md:text-5xl">
-              Core Technologies
+            <SectionLabel>03 · Capabilities</SectionLabel>
+            <h2 className="mt-4 text-4xl font-extrabold tracking-tight text-white md:text-5xl">
+              Technical Stack
             </h2>
           </div>
           <p className="max-w-md text-sm leading-[1.8] text-secondary">
             Languages, AI frameworks, backend runtimes, data stores, and tooling
-            used across my engineering projects.
+            verified across my repositories.
           </p>
         </MotionReveal>
 
-        <motion.div
-          variants={staggerGroup}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
-          className="grid gap-5 md:grid-cols-2 lg:grid-cols-3"
-        >
+        <div className="border-b border-border">
           {entries.map(([category, items], index) => {
             const Icon = categoryIcons[category] ?? Code2;
-            const spanClass =
-              index === entries.length - 1 && entries.length % 3 === 2
-                ? "lg:col-span-2"
-                : "";
+            const numeral = String(index + 1).padStart(2, "0");
 
             return (
-              <motion.article
+              <motion.div
                 key={category}
-                variants={springItem}
-                whileHover={{ y: -3 }}
-                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                className={`editorial-card flex flex-col justify-between p-6 ${spanClass}`}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{
+                  duration: 0.55,
+                  delay: index * 0.05,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="group grid gap-5 border-t border-border py-7 transition-colors duration-300 hover:bg-surface/40 sm:px-3 md:grid-cols-[300px_1fr] md:items-center md:gap-8"
               >
-                <div>
-                  <div className="flex items-center justify-between gap-4">
-                    <span className="grid h-10 w-10 place-items-center rounded-panel border border-white/10 bg-white/[0.04] text-white">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
-                      {items.length} tools
-                    </span>
-                  </div>
-                  <h3 className="mt-5 text-lg font-semibold tracking-tight text-white">
+                <div className="flex items-center gap-4">
+                  <span className="font-mono text-xs font-bold text-accent">
+                    {numeral}
+                  </span>
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-panel border border-white/10 bg-surface text-secondary transition group-hover:border-accent/50 group-hover:text-white">
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <h3 className="text-base font-semibold tracking-tight text-white md:text-lg">
                     {category}
                   </h3>
                 </div>
 
-                <div className="mt-5 flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-2">
                   {items.map((item) => (
                     <TechTag key={item}>{item}</TechTag>
                   ))}
                 </div>
-              </motion.article>
+              </motion.div>
             );
           })}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

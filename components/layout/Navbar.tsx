@@ -65,23 +65,28 @@ export function Navbar() {
           </Link>
         </MagneticWrapper>
 
-        <div className="hidden items-center gap-2 md:flex">
+        <div className="hidden items-center gap-1 md:flex">
           {profile.nav.map((item) => {
             const active =
-              pathname === item.href || pathname.startsWith(`${item.href}/`);
+              item.href === "/"
+                ? pathname === "/"
+                : item.href.startsWith("/#")
+                  ? false
+                  : pathname === item.href ||
+                    pathname.startsWith(`${item.href}/`);
             return (
               <Link
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "relative rounded-button px-4 py-2 text-[13px] text-secondary transition hover:text-white",
+                  "relative rounded-button px-3.5 py-2 text-[13px] text-secondary transition hover:text-white",
                   active && "text-white",
                 )}
               >
                 {active ? (
                   <motion.span
                     layoutId="nav-pill"
-                    className="absolute inset-x-3 bottom-0 h-px bg-white"
+                    className="absolute inset-x-3 bottom-0 h-0.5 bg-accent"
                     aria-hidden="true"
                   />
                 ) : null}
