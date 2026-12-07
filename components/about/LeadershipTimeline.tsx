@@ -10,8 +10,8 @@ export function LeadershipTimeline() {
     <MotionReveal className="container-page section-y">
       <div className="grid gap-10 lg:grid-cols-[260px_1fr]">
         <div>
-          <SectionLabel>Leadership</SectionLabel>
-          <h2 className="mt-5 text-4xl font-bold leading-none text-white md:text-5xl">
+          <SectionLabel>{"//"} Leadership</SectionLabel>
+          <h2 className="font-editorial mt-5 text-4xl font-semibold leading-none text-white md:text-5xl">
             Community and execution
           </h2>
         </div>

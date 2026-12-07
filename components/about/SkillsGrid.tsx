@@ -9,8 +9,8 @@ export function SkillsGrid() {
     <section className="container-page section-y">
       <MotionReveal className="grid gap-10 lg:grid-cols-[260px_1fr]">
         <div>
-          <SectionLabel>{">"} skills ledger</SectionLabel>
-          <h2 className="mt-5 font-mono text-3xl font-bold uppercase leading-tight tracking-tight text-white md:text-4xl">
+          <SectionLabel>{"//"} Skills Ledger</SectionLabel>
+          <h2 className="font-editorial mt-5 text-3xl font-semibold leading-tight tracking-tight text-white md:text-4xl">
             Systems, APIs, applied AI
           </h2>
         </div>

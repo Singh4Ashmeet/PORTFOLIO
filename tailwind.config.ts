@@ -20,7 +20,7 @@ const config: Config = {
         success: "var(--color-success)",
         border: "var(--color-border)",
         "border-hover": "var(--color-border-hover)",
-        white: "#f5f2eb",
+        white: "#f4f1ea",
       },
       borderRadius: {
         button: "9999px",
@@ -28,6 +28,7 @@ const config: Config = {
         panel: "8px",
       },
       fontFamily: {
+        editorial: ["var(--font-editorial)", "Georgia", "serif"],
         sans: ["var(--font-sans)", "system-ui", "-apple-system", "sans-serif"],
         mono: ["var(--font-jetbrains)", "ui-monospace", "monospace"],
       },

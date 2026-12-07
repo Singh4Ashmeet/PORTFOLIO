@@ -6,7 +6,7 @@ import {
   useMotionValueEvent,
   useScroll,
 } from "framer-motion";
-import { Github, Linkedin, Mail, Menu, X } from "lucide-react";
+import { Command, Github, Linkedin, Mail, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -33,8 +33,22 @@ export function Navbar() {
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    if (!open) {
+      return () => {
+        document.body.style.overflow = "";
+      };
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setOpen(false);
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
     };
   }, [open]);
 
@@ -57,11 +71,16 @@ export function Navbar() {
         <MagneticWrapper strength={0.06}>
           <Link
             href="/"
-            className="font-mono text-sm font-bold uppercase tracking-[0.18em] text-white"
+            className="flex items-center gap-2.5 font-mono text-sm font-bold uppercase tracking-[0.18em] text-white"
             aria-label="Ashmeet Singh home"
             onClick={() => setOpen(false)}
           >
-            Ashmeet Singh
+            <span className="font-editorial text-lg font-bold tracking-tight text-white">
+              AS
+            </span>
+            <span className="hidden text-[11px] font-medium tracking-[0.16em] text-secondary sm:inline">
+              / Ashmeet Singh
+            </span>
           </Link>
         </MagneticWrapper>
 
@@ -78,6 +97,7 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={active ? "page" : undefined}
                 className={cn(
                   "relative rounded-button px-3.5 py-2 text-[13px] text-secondary transition hover:text-white",
                   active && "text-white",
@@ -97,6 +117,17 @@ export function Navbar() {
         </div>
 
         <div className="hidden items-center gap-3 md:flex">
+          <button
+            type="button"
+            onClick={() =>
+              window.dispatchEvent(new Event("open-command-palette"))
+            }
+            aria-label="Open command palette (Ctrl+K)"
+            className="inline-flex h-9 items-center gap-1.5 rounded-button border border-white/10 px-3 font-mono text-[10px] uppercase tracking-[0.12em] text-secondary transition hover:border-accent/50 hover:text-white"
+          >
+            <Command className="h-3 w-3 text-accent" aria-hidden="true" />
+            <span>K</span>
+          </button>
           {profile.socials.map((item) => {
             const Icon =
               socialIcons[item.label as keyof typeof socialIcons] ?? Mail;
@@ -165,7 +196,22 @@ export function Navbar() {
                   </Link>
                 ))}
               </div>
-              <div className="mt-6 flex gap-3">
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpen(false);
+                    window.dispatchEvent(new Event("open-command-palette"));
+                  }}
+                  aria-label="Open command palette"
+                  className="inline-flex h-11 items-center gap-2 rounded-card border border-white/[0.08] px-3.5 font-mono text-xs text-secondary hover:text-white"
+                >
+                  <Command
+                    className="h-3.5 w-3.5 text-accent"
+                    aria-hidden="true"
+                  />
+                  Palette
+                </button>
                 {profile.socials.map((item) => {
                   const Icon =
                     socialIcons[item.label as keyof typeof socialIcons] ?? Mail;

@@ -64,9 +64,9 @@ export function BentoProjectCard({
           </div>
 
           <Link href={`/projects/${project.slug}`} className="mt-3 block">
-            <h3 className="text-2xl font-bold tracking-tight text-white transition group-hover:text-secondary">
+            <h3 className="font-editorial text-2xl font-semibold tracking-tight text-white transition group-hover:text-accent sm:text-3xl">
               {project.title}{" "}
-              <span className="font-normal text-secondary">
+              <span className="font-sans text-lg font-normal text-secondary">
                 — {project.subtitle}
               </span>
             </h3>

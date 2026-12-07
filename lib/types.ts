@@ -83,8 +83,11 @@ export type Project = {
 
 export type CaseStudy = {
   problem: string;
+  solution: string;
+  contribution: string[];
   architecture: string[];
   decisions: string[];
+  challenges: string[];
   codeSnippet: string;
 };
 

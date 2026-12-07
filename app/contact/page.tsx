@@ -16,8 +16,8 @@ export default function ContactPage() {
     <section className="pt-28 md:pt-32">
       <div className="container-page border-b border-border pb-10">
         <MotionReveal>
-          <SectionLabel>Contact</SectionLabel>
-          <h1 className="mt-4 text-4xl font-bold tracking-tight text-white md:text-6xl">
+          <SectionLabel>{"//"} Contact</SectionLabel>
+          <h1 className="font-editorial mt-4 text-4xl font-semibold tracking-tight text-white md:text-6xl">
             Get in touch
           </h1>
         </MotionReveal>
