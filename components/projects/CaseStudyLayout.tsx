@@ -69,7 +69,8 @@ export function CaseStudyLayout({
 
         <ProjectPreview
           project={project}
-          className="mt-10 aspect-[16/9] max-h-[420px] w-full"
+          priority
+          className="mt-10 aspect-[16/9] w-full"
         />
       </MotionReveal>
 

@@ -43,10 +43,11 @@ export function BentoProjectCard({
       >
         <ProjectPreview
           project={project}
+          priority={index === 0}
           className={
             isHeroBento
-              ? "aspect-[16/10] h-full min-h-[240px]"
-              : "aspect-[16/10] w-full"
+              ? "aspect-[16/9] h-full min-h-[240px]"
+              : "aspect-[16/9] w-full"
           }
         />
       </Link>

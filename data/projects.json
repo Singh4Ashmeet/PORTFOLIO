@@ -16,8 +16,8 @@
     "role": "Developer",
     "timeline": "2025",
     "image": {
-      "src": "/images/projects/credgen-ai-hero.webp",
-      "alt": "CREDGEN AI Loan Assistant workflow overview"
+      "src": "/projects/credgen-ai-preview.jpg",
+      "alt": "CREDGEN AI Loan Assistant interface mockup showing SSE conversational chat, 4-step loan workflow, EMI calculator, and document upload verification"
     },
     "outcomes": [
       "Developed a conversational loan assistant integrating Gemini and OpenRouter for streamed responses and persistent user sessions.",
@@ -38,6 +38,10 @@
     "metric": "AI Security Pipeline",
     "role": "Developer",
     "timeline": "2026",
+    "image": {
+      "src": "/projects/guardrails-2-preview.jpg",
+      "alt": "GuardRails 2.0 AI Security Platform console mockup showing multi-stage detection pipeline, AES-256-GCM alert queue, hash-chained audit logs, and Argon2id/Redis telemetry"
+    },
     "outcomes": [
       "Engineered an AI threat detection pipeline combining PII tokenization, programmatic signal extraction, policy rules, multi-turn conversation analysis and LLM classification.",
       "Implemented Argon2id authentication, human/machine principal separation, SHA-256 session hashing and fail-closed Redis access controls.",
@@ -67,6 +71,10 @@
     "metric": "Distributed Market Data",
     "role": "Developer",
     "timeline": "2026",
+    "image": {
+      "src": "/projects/stock-broker-preview.jpg",
+      "alt": "STOCK_BROKER Market Data Platform interface mockup showing candlestick and order-book depth chart, Rust/Protobuf/Spring Boot/Python architecture, and event-driven backtesting"
+    },
     "outcomes": [
       "Architected a distributed platform combining a Rust market-data engine, Java Spring Boot API, Python research services and Next.js frontend through shared Protobuf contracts.",
       "Integrated Binance WebSocket feeds with order-book gap detection, automatic resynchronization and deterministic event replay.",
