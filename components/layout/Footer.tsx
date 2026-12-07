@@ -46,6 +46,12 @@ export function Footer() {
               </Link>
             ))}
             <Link
+              href="/playground"
+              className="trace-link w-fit hover:text-white"
+            >
+              Playground
+            </Link>
+            <Link
               href="/certifications"
               className="trace-link w-fit hover:text-white"
             >

@@ -15,8 +15,8 @@ export default function CertificationsPage() {
   return (
     <section className="container-page section-y pt-28 md:pt-32">
       <MotionReveal>
-        <SectionLabel>Credentials</SectionLabel>
-        <h1 className="mt-5 font-mono text-4xl font-bold uppercase leading-none tracking-tight text-white md:text-6xl">
+        <SectionLabel>{"//"} Credentials</SectionLabel>
+        <h1 className="font-editorial mt-5 text-4xl font-semibold leading-none tracking-tight text-white md:text-6xl">
           Certifications
         </h1>
         <p className="mt-5 max-w-xl text-sm leading-[1.8] text-secondary">

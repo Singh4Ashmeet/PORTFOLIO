@@ -14,8 +14,8 @@ export default function ProjectsPage() {
     <div className="container-page pb-24 pt-28 md:pb-28 md:pt-32">
       <div className="mb-10 grid gap-6 lg:grid-cols-[1fr_0.75fr] lg:items-end">
         <div>
-          <SectionLabel>Selected Systems</SectionLabel>
-          <h1 className="mt-4 text-4xl font-bold tracking-tight text-white md:text-6xl">
+          <SectionLabel>{"//"} Selected Systems</SectionLabel>
+          <h1 className="font-editorial mt-4 text-4xl font-semibold tracking-tight text-white md:text-6xl">
             Projects
           </h1>
         </div>

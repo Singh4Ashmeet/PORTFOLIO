@@ -7,7 +7,7 @@ import { SkillsGrid } from "@/components/about/SkillsGrid";
 import { WordReveal } from "@/components/about/WordReveal";
 import { MotionReveal } from "@/components/ui/Motion";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { certifications, profile } from "@/lib/data";
+import { certifications, profile, projects } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "About",
@@ -18,11 +18,17 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <section className="container-page section-y pt-28 md:pt-36">
+      <section className="container-page section-y relative pt-28 md:pt-36">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute right-6 top-24 select-none font-mono text-[6rem] font-extrabold leading-none tracking-tighter text-white/[0.04] md:text-[9rem]"
+        >
+          01
+        </span>
         <MotionReveal className="border-b border-border pb-10">
-          <SectionLabel>About</SectionLabel>
+          <SectionLabel>{"//"} About Me</SectionLabel>
           <div className="mt-5 grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
-            <h1 className="text-4xl font-extrabold tracking-tight text-white md:text-6xl">
+            <h1 className="font-editorial text-4xl font-semibold tracking-tight text-white md:text-6xl">
               {profile.name}
             </h1>
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-secondary lg:text-right">
@@ -68,13 +74,55 @@ export default function AboutPage() {
       </section>
 
       <SkillsGrid />
+
+      <section className="container-page section-y border-t border-border">
+        <MotionReveal className="grid gap-10 lg:grid-cols-[260px_1fr]">
+          <div>
+            <SectionLabel>{"//"} Development Journey</SectionLabel>
+            <h2 className="font-editorial mt-5 text-3xl font-semibold leading-tight text-white md:text-4xl">
+              From fundamentals to distributed systems
+            </h2>
+          </div>
+          <div className="border-t border-border">
+            {projects.map((project, index) => (
+              <article
+                key={project.slug}
+                className="grid gap-3 border-b border-border py-6 sm:grid-cols-[72px_1fr_auto] sm:items-baseline"
+              >
+                <span className="font-mono text-xs font-bold text-accent">
+                  {String(index + 1).padStart(2, "0")} · {project.timeline}
+                </span>
+                <div>
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    className="font-semibold text-white transition hover:text-accent"
+                  >
+                    {project.title} — {project.subtitle}
+                  </Link>
+                  <p className="mt-1.5 text-sm leading-[1.75] text-secondary">
+                    {project.description}
+                  </p>
+                </div>
+                <Link
+                  href={`/projects/${project.slug}`}
+                  className="trace-link w-fit font-mono text-[11px] uppercase tracking-[0.14em] text-secondary hover:text-white"
+                >
+                  Case study
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </article>
+            ))}
+          </div>
+        </MotionReveal>
+      </section>
+
       <LeadershipTimeline />
 
       <section className="container-page section-y border-t border-border">
         <MotionReveal className="grid gap-10 lg:grid-cols-[260px_1fr]">
           <div>
             <SectionLabel>Certifications</SectionLabel>
-            <h2 className="mt-5 text-3xl font-bold leading-tight text-white md:text-4xl">
+            <h2 className="font-editorial mt-5 text-3xl font-semibold leading-tight text-white md:text-4xl">
               Verified credentials
             </h2>
             <Link
@@ -124,7 +172,7 @@ export default function AboutPage() {
         <MotionReveal className="grid gap-10 border-t border-border pt-16 lg:grid-cols-[260px_1fr]">
           <div>
             <SectionLabel>Languages</SectionLabel>
-            <h2 className="mt-5 text-3xl font-bold leading-tight text-white md:text-4xl">
+            <h2 className="font-editorial mt-5 text-3xl font-semibold leading-tight text-white md:text-4xl">
               Spoken languages
             </h2>
           </div>

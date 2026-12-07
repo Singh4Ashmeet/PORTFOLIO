@@ -1,7 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import {
+  JetBrains_Mono,
+  Playfair_Display,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
 import Script from "next/script";
+import { CommandPalette } from "@/components/layout/CommandPalette";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { SiteProviders } from "@/components/layout/SiteProviders";
@@ -10,6 +15,13 @@ import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { profile } from "@/lib/data";
 import "@/app/globals.css";
 import "lenis/dist/lenis.css";
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-editorial",
+  weight: ["500", "600", "700"],
+});
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -28,6 +40,9 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://portfolio-q952.onrender.com"),
+  alternates: {
+    canonical: "./",
+  },
   title: {
     default: "Ashmeet Singh - Backend & AI Engineer",
     template: "%s | Ashmeet Singh",
@@ -66,7 +81,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0a0a0b",
+  themeColor: "#0b0d0e",
   colorScheme: "dark",
 };
 
@@ -106,7 +121,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}
+      className={`${playfair.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
     >
       <body>
         <SiteProviders>
@@ -131,6 +146,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             Skip to content
           </a>
           <Navbar />
+          <CommandPalette />
           <main id="main" tabIndex={-1}>
             {children}
           </main>

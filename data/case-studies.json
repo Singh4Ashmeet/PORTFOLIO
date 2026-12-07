@@ -1,6 +1,13 @@
 {
   "credgen-ai": {
     "problem": "Loan application workflows often split applicant guidance, document checks, EMI estimation, and status tracking across disconnected steps, slowing down intake and review.",
+    "solution": "Built a unified conversational loan assistant backed by Flask, Gemini API, and OpenRouter that streams guidance over Server-Sent Events (SSE), persists user sessions, and coordinates asynchronous agents for underwriting, fraud assessment, sales, and document processing.",
+    "contribution": [
+      "Designed and implemented the Flask REST and SSE streaming backend with persistent user session state.",
+      "Integrated Gemini API and OpenRouter for streamed conversational responses across loan eligibility and application queries.",
+      "Implemented asynchronous workflow agents for fraud assessment, underwriting, sales, and document processing.",
+      "Added document upload and validation, EMI calculation, application status tracking, JWT authentication, rate limiting, security headers, and an administrative dashboard."
+    ],
     "architecture": [
       "Flask API handles JWT authentication, rate limiting, security headers, persistent user sessions, and administrative dashboard endpoints.",
       "Gemini and OpenRouter integrations stream conversational responses to applicants over Server-Sent Events (SSE).",
@@ -11,10 +18,21 @@
       "Separated asynchronous workflow responsibilities across fraud assessment, underwriting, sales, and document processing.",
       "Enforced JWT authentication, rate limiting, security headers, and structured application status handling at the API boundary."
     ],
+    "challenges": [
+      "Keeping persistent session state synchronized with streamed SSE tokens across multi-turn applicant conversations.",
+      "Coordinating asynchronous document validation and EMI calculation without blocking the conversational response stream.",
+      "Protecting administrative and applicant endpoints with JWT validation, rate limiting, and strict security headers."
+    ],
     "codeSnippet": "@app.route(\"/api/chat/stream\", methods=[\"POST\"])\ndef stream_loan_assistant():\n    # Stream Gemini / OpenRouter tokens over SSE with persistent session state\n    return Response(stream_with_context(generate_sse_events()), mimetype=\"text/event-stream\")"
   },
   "guardrails-2": {
     "problem": "LLM applications face prompt injection, sensitive data leakage, and multi-turn policy evasion that require deterministic controls, verifiable auditability, and strict access boundaries.",
+    "solution": "Engineered a multi-stage AI security platform in Python (FastAPI), React, PostgreSQL, and Redis that combines PII tokenization, programmatic signal extraction, deterministic policy rules, multi-turn conversation analysis, and circuit-broken LLM classification with tamper-evident audit logging.",
+    "contribution": [
+      "Built the multi-stage threat detection pipeline spanning PII tokenization, programmatic/regex signal extraction, deterministic policy evaluation, multi-turn analysis, circuit-broken LLM classification, and output guardrails.",
+      "Implemented Argon2id authentication, human vs. machine principal separation, SHA-256 hashed sessions, fail-closed Redis access controls, role validation, and last-admin protection.",
+      "Added hash-chained audit logs, AES-256-GCM encrypted conversation evidence, PDF reports, assignment queue, SSE alerts, Splunk HEC/Syslog forwarding, and JSON/Prometheus metrics."
+    ],
     "architecture": [
       "FastAPI orchestrates a multi-stage threat detection pipeline: PII tokenization and preprocessing, programmatic and regex-based signal extraction, deterministic policy evaluation, multi-turn conversation analysis, circuit-broken LLM classification, and decision aggregation with output guardrails.",
       "Authentication and access control combine Argon2id password hashing, human versus machine principal separation, SHA-256 hashed sessions, fail-closed Redis controls, role validation, and last-admin protection.",
@@ -25,10 +43,21 @@
       "Adopted fail-closed Redis access controls and human/machine principal separation to isolate service credentials from operator accounts.",
       "Protected forensic integrity with hash-chained audit logs and AES-256-GCM encrypted conversation evidence."
     ],
+    "challenges": [
+      "Maintaining fail-closed security semantics when Redis or external LLM classification endpoints experience transient failures.",
+      "Separating human operator principals from machine service principals while enforcing role validation and last-admin protection.",
+      "Preserving verifiable forensic evidence via hash-chained audit logs and AES-256-GCM encryption without degrading SSE alert delivery."
+    ],
     "codeSnippet": "# Multi-stage evaluation order\ntokenized = preprocess_and_tokenize_pii(turn)\nsignals = extract_programmatic_signals(tokenized)\npolicy_result = evaluate_deterministic_policy(tokenized, signals)\nllm_result = await circuit_broken_classifier.classify(tokenized, history)\nreturn aggregate_decision(policy_result, llm_result)"
   },
   "stock-broker": {
     "problem": "Market-data ingestion and quantitative strategy research break down when live order-book state suffers sequence gaps or backtests leak future information.",
+    "solution": "Architected a distributed market-data and backtesting platform uniting a Rust market-data engine, Java 21 Spring Boot API, Python research services, and Next.js TypeScript frontend over shared Protobuf contracts, PostgreSQL, and Redis.",
+    "contribution": [
+      "Defined shared Protobuf contracts connecting the Rust market-data engine, Java Spring Boot API, Python research services, and Next.js frontend.",
+      "Integrated Binance WebSocket market-data ingestion with order-book gap detection, automatic resynchronization, and deterministic event replay.",
+      "Implemented event-driven backtesting in Python with no-lookahead enforcement, transaction fees, slippage modelling, walk-forward optimization, and Deflated Sharpe Ratio analysis."
+    ],
     "architecture": [
       "Shared Protobuf contracts connect a Rust market-data engine, a Java 21 Spring Boot API, Python research and backtesting services, and a Next.js TypeScript frontend backed by PostgreSQL and Redis.",
       "Binance WebSocket ingestion feeds order-book gap detection, automatic order-book resynchronization, and deterministic event replay.",
@@ -38,6 +67,11 @@
       "Defined shared Protobuf schemas across Rust, Java, and Python services to keep market-data and event contracts consistent across languages.",
       "Built automatic order-book resynchronization on sequence gap detection and deterministic event replay so downstream research reproduces exact market states.",
       "Enforced no-lookahead constraints, transaction fees, slippage, walk-forward optimization, and Deflated Sharpe Ratio checks to reduce overfitting in strategy evaluation."
+    ],
+    "challenges": [
+      "Detecting sequence gaps in live Binance WebSocket order-book streams and triggering automatic resynchronization without dropping deterministic replay.",
+      "Keeping serialization contracts consistent across Rust, Java 21, and Python via shared Protobuf schemas.",
+      "Eliminating lookahead bias and modelling realistic transaction fees and slippage during walk-forward optimization."
     ],
     "codeSnippet": "// Shared Protobuf contract boundary\n// Rust market-data engine -> Spring Boot API -> Python backtesting\nmessage OrderBookEvent {\n  string symbol = 1;\n  uint64 first_update_id = 2;\n  uint64 final_update_id = 3;\n}"
   }

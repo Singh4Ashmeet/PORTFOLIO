@@ -3,24 +3,24 @@
 @tailwind utilities;
 
 :root {
-  --color-background: #0a0a0b;
-  --color-surface: #121214;
-  --color-card: #17171a;
-  --color-panel: #131316;
-  --color-text-primary: #f5f2eb;
-  --color-text-secondary: #a6a198;
-  --color-text-muted: #78746c;
-  --color-accent: #ff5a36;
+  --color-background: #0b0d0e;
+  --color-surface: #121518;
+  --color-card: #161a1e;
+  --color-panel: #101316;
+  --color-text-primary: #f4f1ea;
+  --color-text-secondary: #9a9ea4;
+  --color-text-muted: #6c727a;
+  --color-accent: #22d3ee;
   --color-success: #d6d3cd;
-  --color-border: rgba(245, 242, 235, 0.11);
-  --color-border-hover: rgba(255, 90, 54, 0.45);
-  --glow: rgba(255, 90, 54, 0.08);
-  --grain-opacity: 0.025;
+  --color-border: rgba(244, 241, 234, 0.1);
+  --color-border-hover: rgba(34, 211, 238, 0.42);
+  --glow: rgba(34, 211, 238, 0.08);
+  --grain-opacity: 0.03;
   --surface-gradient: linear-gradient(
-    145deg,
-    rgba(245, 242, 235, 0.03),
-    rgba(245, 242, 235, 0.008) 50%,
-    rgba(255, 90, 54, 0.02)
+    160deg,
+    rgba(244, 241, 234, 0.025),
+    rgba(244, 241, 234, 0.005) 55%,
+    rgba(34, 211, 238, 0.015)
   );
   --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -45,10 +45,10 @@ body {
   background:
     radial-gradient(
       circle at 50% 0%,
-      rgba(255, 90, 54, 0.045),
+      rgba(34, 211, 238, 0.045),
       transparent 40rem
     ),
-    linear-gradient(180deg, #0a0a0b 0%, #070708 100%);
+    linear-gradient(180deg, #0b0d0e 0%, #080a0b 100%);
   color: var(--color-text-primary);
   font-family:
     var(--font-sans),
@@ -82,8 +82,8 @@ img {
 }
 
 ::selection {
-  background: rgba(255, 90, 54, 0.25);
-  color: #f5f2eb;
+  background: rgba(34, 211, 238, 0.24);
+  color: #f4f1ea;
 }
 
 :focus-visible {
@@ -111,21 +111,23 @@ img {
     @apply py-20 md:py-28;
   }
 
+  .editorial-heading {
+    font-family: var(--font-editorial), Georgia, serif;
+    letter-spacing: -0.02em;
+    line-height: 0.98;
+  }
+
   .display-heading {
-    font-family:
-      var(--font-sans),
-      system-ui,
-      -apple-system,
-      sans-serif;
+    font-family: var(--font-editorial), Georgia, serif;
     font-size: 2.75rem;
-    font-weight: 800;
-    letter-spacing: -0.045em;
-    line-height: 0.94;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 0.96;
   }
 
   @media (min-width: 390px) {
     .display-heading {
-      font-size: 3.1rem;
+      font-size: 3.15rem;
     }
   }
 
@@ -147,7 +149,7 @@ img {
     letter-spacing: 0.16em;
     line-height: 1.2;
     text-transform: uppercase;
-    color: var(--color-text-muted);
+    color: var(--color-accent);
   }
 
   .body-copy {
@@ -169,13 +171,13 @@ img {
     @apply rounded-panel border;
     border-color: var(--color-border);
     background:
-      linear-gradient(180deg, rgba(245, 242, 235, 0.025), transparent),
-      rgba(18, 18, 20, 0.78);
+      linear-gradient(180deg, rgba(244, 241, 234, 0.02), transparent),
+      rgba(18, 21, 24, 0.78);
   }
 
   .index-numeral {
     color: transparent;
-    -webkit-text-stroke: 1.5px rgba(245, 242, 235, 0.24);
+    -webkit-text-stroke: 1.5px rgba(244, 241, 234, 0.22);
     transition:
       color 300ms var(--motion-ease),
       -webkit-text-stroke-color 300ms var(--motion-ease);
@@ -210,17 +212,21 @@ img {
 
   .tech-grid-bg {
     background-image:
-      linear-gradient(rgba(245, 242, 235, 0.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(245, 242, 235, 0.035) 1px, transparent 1px);
+      linear-gradient(rgba(244, 241, 234, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(244, 241, 234, 0.03) 1px, transparent 1px);
     background-size: 72px 72px;
-    mask-image: radial-gradient(circle at 50% 40%, black, transparent 74%);
+    mask-image: radial-gradient(circle at 50% 42%, black, transparent 74%);
   }
 
   .focus-trace {
     background:
       linear-gradient(var(--color-background), var(--color-background))
         padding-box,
-      linear-gradient(90deg, rgba(245, 242, 235, 0.14), rgba(255, 90, 54, 0.55))
+      linear-gradient(
+          90deg,
+          rgba(244, 241, 234, 0.14),
+          rgba(34, 211, 238, 0.55)
+        )
         border-box;
     border: 1px solid transparent;
   }

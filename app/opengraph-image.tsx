@@ -18,8 +18,8 @@ export default function Image() {
         flexDirection: "column",
         justifyContent: "space-between",
         padding: 64,
-        background: "#0a0a0a",
-        color: "#ffffff",
+        background: "#0b0d0e",
+        color: "#f4f1ea",
         fontFamily: "Arial",
       }}
     >
@@ -32,7 +32,7 @@ export default function Image() {
       >
         ASHMEET SINGH
       </div>
-      <div>
+      <div style={{ display: "flex", flexDirection: "column" }}>
         <div
           style={{
             maxWidth: 980,
@@ -44,7 +44,7 @@ export default function Image() {
         >
           Backend & AI Engineer
         </div>
-        <div style={{ marginTop: 28, color: "#7dd3fc", fontSize: 28 }}>
+        <div style={{ marginTop: 28, color: "#22d3ee", fontSize: 28 }}>
           CREDGEN · GuardRails 2.0 · STOCK_BROKER
         </div>
       </div>

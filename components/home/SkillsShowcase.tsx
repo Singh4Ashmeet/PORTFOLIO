@@ -30,8 +30,8 @@ export function SkillsShowcase() {
       <div className="container-page">
         <MotionReveal className="mb-12 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
-            <SectionLabel>03 · Capabilities</SectionLabel>
-            <h2 className="mt-4 text-4xl font-extrabold tracking-tight text-white md:text-5xl">
+            <SectionLabel>{"//"} Capabilities</SectionLabel>
+            <h2 className="font-editorial mt-4 text-4xl font-semibold tracking-tight text-white md:text-5xl">
               Technical Stack
             </h2>
           </div>
