@@ -1,12 +1,11 @@
 import type { Variants } from "framer-motion";
 
 export const revealUp: Variants = {
-  hidden: { opacity: 0, y: 28, filter: "blur(6px)" },
+  hidden: { opacity: 0, y: 20 },
   visible: {
     opacity: 1,
     y: 0,
-    filter: "blur(0px)",
-    transition: { duration: 0.72, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
@@ -14,7 +13,7 @@ export const revealSoft: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: { duration: 0.62, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
@@ -23,26 +22,26 @@ export const staggerGroup: Variants = {
   visible: {
     transition: {
       staggerChildren: 0.06,
-      delayChildren: 0.08,
+      delayChildren: 0.06,
     },
   },
 };
 
 export const wordReveal: Variants = {
-  hidden: { opacity: 0, y: 36 },
+  hidden: { opacity: 0, y: 24 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.68, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
 export const springItem: Variants = {
-  hidden: { opacity: 0, scale: 0.82, y: 10 },
+  hidden: { opacity: 0, scale: 0.94, y: 12 },
   visible: {
     opacity: 1,
     scale: 1,
     y: 0,
-    transition: { type: "spring", stiffness: 260, damping: 22 },
+    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
   },
 };

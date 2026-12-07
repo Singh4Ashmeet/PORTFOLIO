@@ -3,24 +3,24 @@
 @tailwind utilities;
 
 :root {
-  --color-background: #0b0f0c;
-  --color-surface: #0f1511;
-  --color-card: #121a14;
-  --color-panel: #0f1511;
-  --color-text-primary: #e4f0e6;
-  --color-text-secondary: #a8bbaf;
-  --color-text-muted: #8fa398;
-  --color-accent: #4ade80;
-  --color-success: #22c55e;
-  --color-border: rgba(228, 240, 230, 0.1);
-  --color-border-hover: rgba(74, 222, 128, 0.36);
-  --glow: rgba(74, 222, 128, 0.08);
-  --grain-opacity: 0.035;
+  --color-background: #0a0a0b;
+  --color-surface: #121214;
+  --color-card: #17171a;
+  --color-panel: #131316;
+  --color-text-primary: #f5f2eb;
+  --color-text-secondary: #a6a198;
+  --color-text-muted: #78746c;
+  --color-accent: #ff5a36;
+  --color-success: #d6d3cd;
+  --color-border: rgba(245, 242, 235, 0.11);
+  --color-border-hover: rgba(255, 90, 54, 0.45);
+  --glow: rgba(255, 90, 54, 0.08);
+  --grain-opacity: 0.025;
   --surface-gradient: linear-gradient(
     145deg,
-    rgba(228, 240, 230, 0.05),
-    rgba(228, 240, 230, 0.012) 34%,
-    rgba(74, 222, 128, 0.03)
+    rgba(245, 242, 235, 0.03),
+    rgba(245, 242, 235, 0.008) 50%,
+    rgba(255, 90, 54, 0.02)
   );
   --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -44,17 +44,21 @@ body {
   overflow-x: hidden;
   background:
     radial-gradient(
-      circle at 50% 12%,
-      rgba(74, 222, 128, 0.05),
-      transparent 34rem
+      circle at 50% 0%,
+      rgba(255, 90, 54, 0.045),
+      transparent 40rem
     ),
-    linear-gradient(180deg, #0b0f0c 0%, #080b09 100%);
+    linear-gradient(180deg, #0a0a0b 0%, #070708 100%);
   color: var(--color-text-primary);
-  font-family: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+  font-family:
+    var(--font-sans),
+    system-ui,
+    -apple-system,
+    sans-serif;
   font-size: 16px;
   font-weight: 400;
-  line-height: 1.8;
-  letter-spacing: 0;
+  line-height: 1.75;
+  letter-spacing: -0.01em;
 }
 
 a {
@@ -78,8 +82,8 @@ img {
 }
 
 ::selection {
-  background: rgba(74, 222, 128, 0.22);
-  color: var(--color-text-primary);
+  background: rgba(255, 90, 54, 0.25);
+  color: #f5f2eb;
 }
 
 :focus-visible {
@@ -100,7 +104,7 @@ img {
 
 @layer components {
   .container-page {
-    @apply mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-10;
+    @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12;
   }
 
   .section-y {
@@ -108,29 +112,32 @@ img {
   }
 
   .display-heading {
-    font-family: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
-    font-size: 3rem;
+    font-family:
+      var(--font-sans),
+      system-ui,
+      -apple-system,
+      sans-serif;
+    font-size: 2.75rem;
     font-weight: 800;
-    letter-spacing: -0.035em;
-    line-height: 0.98;
-    text-transform: uppercase;
+    letter-spacing: -0.045em;
+    line-height: 0.94;
   }
 
   @media (min-width: 390px) {
     .display-heading {
-      font-size: 3.25rem;
+      font-size: 3.1rem;
     }
   }
 
   @media (min-width: 768px) {
     .display-heading {
-      font-size: 5.5rem;
+      font-size: 4.5rem;
     }
   }
 
   @media (min-width: 1280px) {
     .display-heading {
-      font-size: 7rem;
+      font-size: 5.5rem;
     }
   }
 
@@ -149,7 +156,7 @@ img {
   }
 
   .editorial-card {
-    @apply rounded-card border bg-surface transition duration-300 ease-out;
+    @apply rounded-panel border bg-surface transition duration-300 ease-out;
     border-color: var(--color-border);
     background-image: var(--surface-gradient);
   }
@@ -159,20 +166,16 @@ img {
   }
 
   .hairline-panel {
-    @apply rounded-card border;
+    @apply rounded-panel border;
     border-color: var(--color-border);
     background:
-      linear-gradient(180deg, rgba(228, 240, 230, 0.035), transparent),
-      rgba(15, 21, 17, 0.68);
-    box-shadow:
-      0 0 0 1px rgba(74, 222, 128, 0.025),
-      0 24px 90px rgba(0, 0, 0, 0.34);
+      linear-gradient(180deg, rgba(245, 242, 235, 0.025), transparent),
+      rgba(18, 18, 20, 0.78);
   }
 
-  /* Direction D — index-of-works rows */
   .index-numeral {
     color: transparent;
-    -webkit-text-stroke: 1.5px rgba(228, 240, 230, 0.3);
+    -webkit-text-stroke: 1.5px rgba(245, 242, 235, 0.24);
     transition:
       color 300ms var(--motion-ease),
       -webkit-text-stroke-color 300ms var(--motion-ease);
@@ -182,10 +185,6 @@ img {
   a:hover .index-numeral {
     color: var(--color-accent);
     -webkit-text-stroke-color: transparent;
-  }
-
-  .marquee-track {
-    animation: marquee 22s linear infinite;
   }
 
   .trace-link {
@@ -209,74 +208,21 @@ img {
     transform: scaleX(1);
   }
 
-  .shimmer-line {
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgba(74, 222, 128, 0.8),
-      transparent
-    );
-    background-size: 220% 100%;
-    animation: shimmer-sweep 3.2s linear infinite;
-  }
-
   .tech-grid-bg {
     background-image:
-      linear-gradient(rgba(74, 222, 128, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(74, 222, 128, 0.05) 1px, transparent 1px);
+      linear-gradient(rgba(245, 242, 235, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245, 242, 235, 0.035) 1px, transparent 1px);
     background-size: 72px 72px;
-    mask-image: radial-gradient(circle at 50% 35%, black, transparent 72%);
+    mask-image: radial-gradient(circle at 50% 40%, black, transparent 74%);
   }
 
   .focus-trace {
     background:
       linear-gradient(var(--color-background), var(--color-background))
         padding-box,
-      linear-gradient(90deg, rgba(228, 240, 230, 0.12), var(--color-accent))
+      linear-gradient(90deg, rgba(245, 242, 235, 0.14), rgba(255, 90, 54, 0.55))
         border-box;
     border: 1px solid transparent;
-  }
-}
-
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@keyframes shimmer-sweep {
-  0% {
-    background-position: 200% 0;
-  }
-
-  100% {
-    background-position: -200% 0;
-  }
-}
-
-@keyframes float-depth {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-
-  50% {
-    transform: translate3d(0, -8px, 0);
-  }
-}
-
-@keyframes pulse-soft {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.24);
-  }
-
-  50% {
-    box-shadow: 0 0 0 8px rgba(34, 197, 94, 0);
   }
 }
 

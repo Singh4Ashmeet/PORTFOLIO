@@ -8,7 +8,7 @@ export function TechTag({
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-button border border-white/[0.08] bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-secondary transition duration-300 hover:scale-105 hover:border-accent/40 hover:bg-accent/10 hover:text-white",
+        "inline-flex items-center rounded-button border border-white/[0.1] bg-white/[0.03] px-3 py-1 font-mono text-[11px] tracking-[0.04em] text-secondary transition duration-200 hover:border-accent/60 hover:bg-accent/10 hover:text-white",
         className,
       )}
       {...props}
