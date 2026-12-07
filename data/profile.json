@@ -4,32 +4,32 @@
   "hero": {
     "leftLabel": "Backend & AI Engineer",
     "primaryWords": ["AI systems", "backend APIs"],
-    "bio": "I build reliable APIs, agentic workflows, and AI-backed products that recruiters can evaluate through architecture, outcomes, and working code.",
-    "rightTagline": "GuardAxis | CREDGEN AI | RAID Nexus\nGTBIT Delhi | B.Tech CSE 2025-29",
+    "bio": "Computer Science undergraduate focused on AI engineering, LLM applications and backend systems. Experienced in developing conversational AI agents, AI security applications and distributed market-data platforms using Python and modern software technologies.",
+    "rightTagline": "GTBIT Delhi | B.Tech CSE 2025-2029",
     "openToWork": "#OpenToWork",
     "scrollLabel": "scroll to explore",
-    "projectCta": "view projects",
-    "cvCta": "view resume"
+    "projectCta": "Explore Projects",
+    "cvCta": "View Resume"
   },
   "about": {
-    "tagline": "CS undergraduate at GTBIT Delhi building production-grade AI systems with FastAPI, React, LLM orchestration, Docker and measurable product outcomes.",
-    "bio": "I build backend-heavy AI products that turn messy workflows into reliable software: security scoring, underwriting automation, adaptive learning, and computer vision inference. My work is shaped for recruiters and technical reviewers who care about architecture, product proof, and measurable outcomes."
+    "tagline": "Computer Science undergraduate at GTBIT Delhi focused on AI engineering, LLM applications, and backend systems.",
+    "bio": "Computer Science undergraduate focused on AI engineering, LLM applications and backend systems. Experienced in developing conversational AI agents, AI security applications and distributed market-data platforms using Python and modern software technologies."
   },
   "location": "Delhi, India",
   "email": "ashmeet.singh.talwar1@gmail.com",
-  "phone": "",
+  "phone": "+91 98705 33489",
   "education": {
     "degree": "B.Tech Computer Science and Engineering",
     "school": "Guru Tegh Bahadur Institute of Technology, Delhi",
-    "timeline": "Aug 2025 - Jun 2029",
-    "coursework": "OOP (C), DBMS, Computer Networks, Applied Mathematics"
+    "timeline": "August 2025 – June 2029",
+    "coursework": "Object-Oriented Programming (C++), Data Structures, Computational Methods, Database Management Systems, Computer Networks"
   },
   "socials": [
     {
       "label": "LinkedIn",
       "short": "li",
-      "handle": "Ashmeet Singh",
-      "href": "https://www.linkedin.com/in/ashmeet-singh-5a2a93361/"
+      "handle": "ashmeet-singh04",
+      "href": "https://www.linkedin.com/in/ashmeet-singh04/"
     },
     {
       "label": "GitHub",
@@ -38,8 +38,8 @@
       "href": "https://github.com/Singh4Ashmeet"
     },
     {
-      "label": "Gmail",
-      "short": "in",
+      "label": "Email",
+      "short": "em",
       "handle": "ashmeet.singh.talwar1@gmail.com",
       "href": "mailto:ashmeet.singh.talwar1@gmail.com"
     }
@@ -54,6 +54,10 @@
       "href": "/projects"
     },
     {
+      "label": "Certifications",
+      "href": "/certifications"
+    },
+    {
       "label": "Resume",
       "href": "/resume"
     },
@@ -62,40 +66,20 @@
       "href": "/contact"
     }
   ],
-  "stats": [
-    {
-      "value": "5+",
-      "label": "Production Projects"
-    },
-    {
-      "value": "80%",
-      "label": "Underwriting Effort Saved"
-    },
-    {
-      "value": "98%",
-      "label": "CNN Accuracy"
-    },
-    {
-      "value": "40%",
-      "label": "Failure Impact Reduced"
-    },
-    {
-      "value": "Top 5%",
-      "label": "IEEE GTBIT Selection"
-    }
-  ],
+  "stats": [],
+  "languages": ["English", "Hindi", "Punjabi"],
   "featured": {
     "label": "selected work",
-    "title": "Featured production projects",
-    "description": "A recruiter-focused snapshot of the AI, backend, and full-stack systems with measurable outcomes."
+    "title": "Featured projects",
+    "description": "Three core engineering systems spanning conversational AI workflows, AI security pipelines, and distributed market-data architecture."
   },
   "resume": {
     "label": "resume",
     "url": "/resume",
-    "linkText": "download pdf"
+    "linkText": "view resume"
   },
   "footer": {
-    "tagline": "Building production-grade AI systems with FastAPI, React, LLMs, and Docker",
-    "copyright": "Copyright 2025 Ashmeet Singh | Built with Next.js + Tailwind"
+    "tagline": "Building conversational AI agents, AI security applications, and distributed backend systems.",
+    "copyright": "Copyright 2026 Ashmeet Singh | Built with Next.js + Tailwind CSS"
   }
 }

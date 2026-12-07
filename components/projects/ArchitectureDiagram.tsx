@@ -2,33 +2,26 @@ import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const diagrams: Record<string, string[]> = {
-  guardaxis: [
-    "Event intake",
-    "FastAPI scoring",
-    "Detector pool",
-    "Fallback policy",
-    "React console",
-  ],
   "credgen-ai": [
-    "Applicant intake",
-    "Agent graph",
-    "XGBoost score",
-    "PyOD review",
-    "Ollama answer",
+    "Session & JWT Auth",
+    "SSE Chat Stream",
+    "Gemini / OpenRouter",
+    "Async Workflow Agents",
+    "Validation & Tracking",
   ],
-  "raid-nexus": [
-    "Incident feed",
-    "Dispatch API",
-    "WebSocket bus",
-    "Command center",
-    "Storage path",
+  "guardrails-2": [
+    "PII Tokenization",
+    "Signal & Policy Engine",
+    "Multi-Turn & LLM",
+    "Output Guardrails",
+    "Audit, SSE & SIEM",
   ],
-  solarai: [
-    "Site inputs",
-    "Feature engine",
-    "Prediction model",
-    "Sun path",
-    "Report output",
+  "stock-broker": [
+    "Binance WebSocket",
+    "Rust Market Engine",
+    "Protobuf Contracts",
+    "Spring Boot & Replay",
+    "Python Backtesting",
   ],
 };
 

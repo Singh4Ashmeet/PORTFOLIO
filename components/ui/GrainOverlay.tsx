@@ -10,7 +10,7 @@ export function GrainOverlay() {
   return (
     <motion.div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[70]"
+      className="pointer-events-none fixed inset-0 z-[70] print:hidden"
       style={{
         opacity,
         backgroundImage:

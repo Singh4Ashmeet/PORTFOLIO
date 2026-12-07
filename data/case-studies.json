@@ -1,58 +1,44 @@
 {
-  "guardaxis": {
-    "problem": "Security tools often fail when one source degrades, leaving teams with noisy alerts and weak context during active threat stages.",
-    "architecture": [
-      "FastAPI coordinates detector execution, source scoring, and fallback branches.",
-      "React surfaces attack stage, detector confidence, and remediation context.",
-      "Docker and GitHub Actions keep local and deployment environments reproducible."
-    ],
-    "decisions": [
-      "Use a 4-source threat-scoring engine rather than depending on one detector stream.",
-      "Map 14+ detectors across reconnaissance, exploitation, persistence, lateral movement, and exfiltration.",
-      "Add multi-layer fallback logic so detector degradation does not cascade through the workflow."
-    ],
-    "codeSnippet": "async def score_threat(event):\n    signals = await detector_pool.run(event)\n    confidence = weighted_score(signals)\n    return fallback_policy(confidence, signals)"
-  },
   "credgen-ai": {
-    "problem": "Loan underwriting becomes slow when credit scoring, anomaly review, and applicant communication happen in separate manual workflows.",
+    "problem": "Loan application workflows often split applicant guidance, document checks, EMI estimation, and status tracking across disconnected steps, slowing down intake and review.",
     "architecture": [
-      "FastAPI orchestrates five agents for intake, scoring, anomaly checks, explanation, and chat response.",
-      "XGBoost handles credit scoring while PyOD flags unusual application patterns.",
-      "PostgreSQL stores applicant records and Ollama powers natural-language loan queries."
+      "Flask API handles JWT authentication, rate limiting, security headers, persistent user sessions, and administrative dashboard endpoints.",
+      "Gemini and OpenRouter integrations stream conversational responses to applicants over Server-Sent Events (SSE).",
+      "Asynchronous workflow agents coordinate fraud assessment, underwriting, sales, and document processing alongside document upload validation and EMI calculation."
     ],
     "decisions": [
-      "Separate scoring and anomaly detection so each model remains independently testable.",
-      "Treat the chatbot as an explanation layer over structured underwriting state.",
-      "Prioritize measurable reductions in manual effort and processing time."
+      "Streamed model output via Server-Sent Events so conversational turns feel responsive while preserving persistent session state.",
+      "Separated asynchronous workflow responsibilities across fraud assessment, underwriting, sales, and document processing.",
+      "Enforced JWT authentication, rate limiting, security headers, and structured application status handling at the API boundary."
     ],
-    "codeSnippet": "result = await underwriting_graph.run(application)\nif result.flags:\n    return explain_risk(result, applicant_context)\nreturn chatbot.reply(result.summary)"
+    "codeSnippet": "@app.route(\"/api/chat/stream\", methods=[\"POST\"])\ndef stream_loan_assistant():\n    # Stream Gemini / OpenRouter tokens over SSE with persistent session state\n    return Response(stream_with_context(generate_sse_events()), mimetype=\"text/event-stream\")"
   },
-  "raid-nexus": {
-    "problem": "Ambulance dispatch teams need live incident visibility, fast routing decisions, and explainable fallback behavior when optional AI services are unavailable.",
+  "guardrails-2": {
+    "problem": "LLM applications face prompt injection, sensitive data leakage, and multi-turn policy evasion that require deterministic controls, verifiable auditability, and strict access boundaries.",
     "architecture": [
-      "React command center displays incidents, units, route recommendations, and live status.",
-      "FastAPI APIs coordinate dispatch decisions and publish WebSocket updates.",
-      "Docker Compose runs the local stack while SQLite demo mode keeps onboarding lightweight."
+      "FastAPI orchestrates a multi-stage threat detection pipeline: PII tokenization and preprocessing, programmatic and regex-based signal extraction, deterministic policy evaluation, multi-turn conversation analysis, circuit-broken LLM classification, and decision aggregation with output guardrails.",
+      "Authentication and access control combine Argon2id password hashing, human versus machine principal separation, SHA-256 hashed sessions, fail-closed Redis controls, role validation, and last-admin protection.",
+      "React console, assignment queue, SSE alerts, PDF reporting, hash-chained audit logs, AES-256-GCM encrypted conversation evidence, Splunk HEC/Syslog forwarding, and JSON/Prometheus metrics support security operations."
     ],
     "decisions": [
-      "Keep deterministic AI fallbacks so dispatch behavior remains explainable.",
-      "Preserve local SQLite demo mode while leaving a PostgreSQL production upgrade path.",
-      "Use a root start.py flow so the multi-service stack can be launched consistently."
+      "Placed deterministic PII tokenization, regex signal extraction, and policy rules ahead of circuit-broken LLM classification so critical checks do not rely solely on model inference.",
+      "Adopted fail-closed Redis access controls and human/machine principal separation to isolate service credentials from operator accounts.",
+      "Protected forensic integrity with hash-chained audit logs and AES-256-GCM encrypted conversation evidence."
     ],
-    "codeSnippet": "dispatch = planner.assign_unit(incident, available_units)\nawait websocket_bus.publish({\n  \"incident\": incident.id,\n  \"unit\": dispatch.unit_id,\n  \"eta\": dispatch.eta\n})"
+    "codeSnippet": "# Multi-stage evaluation order\ntokenized = preprocess_and_tokenize_pii(turn)\nsignals = extract_programmatic_signals(tokenized)\npolicy_result = evaluate_deterministic_policy(tokenized, signals)\nllm_result = await circuit_broken_classifier.classify(tokenized, history)\nreturn aggregate_decision(policy_result, llm_result)"
   },
-  "solarai": {
-    "problem": "Solar planning decisions are hard to compare when efficiency prediction, sun-path context, weather, financial analysis, and material scoring live in separate tools.",
+  "stock-broker": {
+    "problem": "Market-data ingestion and quantitative strategy research break down when live order-book state suffers sequence gaps or backtests leak future information.",
     "architecture": [
-      "Python feature engineering turns site and panel inputs into model-ready signals.",
-      "Gradient Boosting predicts solar panel efficiency from engineered features.",
-      "Three.js visualises sun path while reporting workflows combine ROI, weather, and material data."
+      "Shared Protobuf contracts connect a Rust market-data engine, a Java 21 Spring Boot API, Python research and backtesting services, and a Next.js TypeScript frontend backed by PostgreSQL and Redis.",
+      "Binance WebSocket ingestion feeds order-book gap detection, automatic order-book resynchronization, and deterministic event replay.",
+      "Python backtesting enforces no-lookahead checks, transaction fees, slippage modelling, walk-forward optimization, and Deflated Sharpe Ratio analysis."
     ],
     "decisions": [
-      "Use engineered features so the model captures site, weather, and panel context.",
-      "Pair prediction with ROI and CO2 reporting so results support practical decisions.",
-      "Keep weather and material discovery in the same workflow for richer recommendations."
+      "Defined shared Protobuf schemas across Rust, Java, and Python services to keep market-data and event contracts consistent across languages.",
+      "Built automatic order-book resynchronization on sequence gap detection and deterministic event replay so downstream research reproduces exact market states.",
+      "Enforced no-lookahead constraints, transaction fees, slippage, walk-forward optimization, and Deflated Sharpe Ratio checks to reduce overfitting in strategy evaluation."
     ],
-    "codeSnippet": "features = build_solar_features(site, panel, weather)\nefficiency = model.predict(features)\nreport = build_roi_report(efficiency, site)"
+    "codeSnippet": "// Shared Protobuf contract boundary\n// Rust market-data engine -> Spring Boot API -> Python backtesting\nmessage OrderBookEvent {\n  string symbol = 1;\n  uint64 first_update_id = 2;\n  uint64 final_update_id = 3;\n}"
   }
 }

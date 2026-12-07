@@ -279,3 +279,22 @@ img {
     box-shadow: 0 0 0 8px rgba(34, 197, 94, 0);
   }
 }
+
+@page {
+  size: A4;
+  margin: 12mm 14mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+  }
+
+  a {
+    color: inherit !important;
+  }
+}

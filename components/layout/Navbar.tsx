@@ -18,6 +18,7 @@ const socialIcons = {
   GitHub: Github,
   LinkedIn: Linkedin,
   Gmail: Mail,
+  Email: Mail,
 };
 
 export function Navbar() {
@@ -42,7 +43,7 @@ export function Navbar() {
       initial={{ opacity: 0, y: -18 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed inset-x-0 top-4 z-50 px-4"
+      className="fixed inset-x-0 top-4 z-50 px-4 print:hidden"
     >
       <nav
         className={cn(

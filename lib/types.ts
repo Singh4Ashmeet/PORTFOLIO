@@ -44,6 +44,7 @@ export type Profile = {
   socials: SocialLink[];
   nav: NavLink[];
   stats: Stat[];
+  languages: string[];
   featured: {
     label: string;
     title: string;
@@ -70,7 +71,7 @@ export type Project = {
   metric: string;
   role: string;
   timeline: string;
-  image: {
+  image?: {
     src: string;
     alt: string;
   };
@@ -90,7 +91,7 @@ export type CaseStudy = {
 export type Certification = {
   title: string;
   issuer: string;
-  displayYear: string;
+  displayYear?: string;
   asset: {
     image?: string;
     pdf?: string;

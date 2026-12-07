@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, Github } from "lucide-react";
+import { ArrowLeft, ArrowRight, ExternalLink, Github } from "lucide-react";
 import Link from "next/link";
 import { ArchitectureDiagram } from "@/components/projects/ArchitectureDiagram";
 import { MotionReveal } from "@/components/ui/Motion";
@@ -24,8 +24,6 @@ export function CaseStudyLayout({
   project: Project;
   caseStudy: CaseStudy;
 }) {
-  const hasGithub = project.githubUrl !== "#";
-  const externalGithub = hasGithub && project.githubUrl.startsWith("http");
   const index = Math.max(
     projects.findIndex((item) => item.slug === project.slug),
     0,
@@ -134,29 +132,34 @@ export function CaseStudyLayout({
 
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <MotionReveal className="border-t-2 border-accent pt-5">
-            <SectionLabel>metric</SectionLabel>
-            <p className="mt-3 font-mono text-2xl font-bold uppercase tracking-tight text-accent">
+            <SectionLabel>domain</SectionLabel>
+            <p className="mt-3 font-mono text-xl font-bold uppercase tracking-tight text-accent">
               {project.metric}
             </p>
 
             <div className="mt-8 border-t border-border pt-5">
               <SectionLabel>links</SectionLabel>
               <div className="mt-4 grid gap-3">
-                {hasGithub ? (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center justify-between rounded-button border border-white/10 px-4 font-mono text-[11px] uppercase tracking-[1.5px] text-secondary transition hover:border-accent/40 hover:text-white"
+                >
+                  view repository{" "}
+                  <Github className="h-4 w-4" aria-hidden="true" />
+                </a>
+                {project.demoUrl ? (
                   <a
-                    href={project.githubUrl}
-                    target={externalGithub ? "_blank" : undefined}
-                    rel={externalGithub ? "noopener noreferrer" : undefined}
-                    className="inline-flex min-h-11 items-center justify-between rounded-button border border-white/10 px-4 font-mono text-[11px] uppercase tracking-[1.5px] text-secondary transition hover:border-accent/40 hover:text-white"
+                    href={project.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center justify-between rounded-button border border-accent/35 bg-accent/10 px-4 font-mono text-[11px] uppercase tracking-[1.5px] text-accent transition hover:bg-accent hover:text-background"
                   >
-                    view repository{" "}
-                    <Github className="h-4 w-4" aria-hidden="true" />
+                    live deployment{" "}
+                    <ExternalLink className="h-4 w-4" aria-hidden="true" />
                   </a>
-                ) : (
-                  <p className="font-mono text-[11px] uppercase tracking-[1.5px] text-muted">
-                    repository link pending
-                  </p>
-                )}
+                ) : null}
               </div>
             </div>
 

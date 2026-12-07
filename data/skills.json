@@ -1,24 +1,44 @@
 {
-  "Languages": ["Python", "C/C++", "JavaScript", "SQL", "HTML", "CSS"],
-  "Backend": [
-    "FastAPI",
-    "Flask",
-    "SQLAlchemy",
-    "REST APIs",
-    "JWT",
-    "WebSockets"
+  "Programming Languages": [
+    "Python",
+    "C++",
+    "Java",
+    "Rust",
+    "JavaScript",
+    "TypeScript",
+    "SQL"
   ],
-  "Frontend": ["React", "Tailwind CSS", "Vite"],
-  "AI / ML": [
+  "AI / Machine Learning": [
+    "Generative AI",
+    "LLM Integration",
+    "NLP",
+    "OpenAI API",
+    "Gemini API",
+    "OpenRouter",
+    "Ollama",
+    "Scikit-learn",
     "TensorFlow",
     "Keras",
-    "Scikit-learn",
-    "XGBoost",
-    "NLP",
-    "LLM Orchestration",
-    "Ollama",
-    "Gemini API"
+    "SHAP"
   ],
-  "Databases": ["PostgreSQL", "MongoDB", "SQLite"],
-  "DevOps": ["Docker", "GitHub Actions", "CI/CD", "Render", "Git"]
+  "Backend Development": [
+    "FastAPI",
+    "Flask",
+    "Spring Boot",
+    "Node.js",
+    "Express.js",
+    "REST APIs",
+    "WebSockets",
+    "Server-Sent Events"
+  ],
+  "Databases": ["PostgreSQL", "MongoDB", "SQLite", "Redis"],
+  "Tools and Technologies": [
+    "Git",
+    "Docker",
+    "GitHub Actions",
+    "pytest",
+    "Vitest",
+    "Maven",
+    "Protobuf"
+  ]
 }

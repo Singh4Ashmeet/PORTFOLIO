@@ -1,64 +1,92 @@
 import type { Metadata } from "next";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, FileText } from "lucide-react";
+import Image from "next/image";
 import { MotionReveal } from "@/components/ui/Motion";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { certifications } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Certifications — Ashmeet Singh",
+  title: "Certifications",
   description:
-    "Professional certifications and credentials earned by Ashmeet Singh.",
+    "Verified certifications in Generative AI, Power BI Data Analytics, and Python for Data Science earned by Ashmeet Singh.",
 };
 
 export default function CertificationsPage() {
   return (
     <section className="container-page section-y pt-28 md:pt-32">
       <MotionReveal>
-        <SectionLabel>{">"} credentials</SectionLabel>
+        <SectionLabel>Credentials</SectionLabel>
         <h1 className="mt-5 font-mono text-4xl font-bold uppercase leading-none tracking-tight text-white md:text-6xl">
           Certifications
         </h1>
         <p className="mt-5 max-w-xl text-sm leading-[1.8] text-secondary">
-          Industry-recognized certifications in AI, data analytics, and software
-          engineering.
+          Completed certifications in generative AI, data analytics, and Python
+          for data science.
         </p>
       </MotionReveal>
 
-      <div className="mt-12 border-b border-border">
+      <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {certifications.map((cert, index) => (
           <MotionReveal key={cert.title} delay={index * 0.06}>
-            <a
-              href={cert.asset?.pdf ?? "#"}
-              target={cert.asset?.pdf ? "_blank" : undefined}
-              rel={cert.asset?.pdf ? "noopener noreferrer" : undefined}
-              className="index-row group grid grid-cols-[auto_1fr] items-center gap-x-6 border-t border-border py-6 transition-colors duration-300 hover:bg-panel sm:gap-x-8 sm:px-4"
-            >
-              <span
-                aria-hidden="true"
-                className="index-numeral font-mono text-5xl font-extrabold leading-none tracking-tighter sm:text-6xl"
-              >
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <div className="min-w-0">
-                <h2 className="font-mono text-base font-bold leading-tight text-white sm:text-xl">
-                  {cert.title}
-                </h2>
-                <p className="mt-1.5 font-mono text-xs text-secondary sm:text-sm">
-                  {cert.issuer} · {cert.displayYear} · {cert.tags.join(" · ")}
-                </p>
+            <article className="editorial-card flex h-full flex-col overflow-hidden">
+              {cert.asset?.image ? (
+                <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border bg-card">
+                  <Image
+                    src={cert.asset.image}
+                    alt={`${cert.title} certificate from ${cert.issuer}`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    className="object-cover object-top transition duration-500 hover:scale-[1.02]"
+                  />
+                </div>
+              ) : null}
+
+              <div className="flex flex-1 flex-col justify-between p-6">
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
+                    {cert.issuer}
+                    {cert.displayYear ? ` · ${cert.displayYear}` : ""}
+                  </p>
+                  <h2 className="mt-3 font-mono text-xl font-bold leading-snug text-white">
+                    {cert.title}
+                  </h2>
+                  <p className="mt-3 text-sm leading-[1.75] text-secondary">
+                    {cert.description}
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {cert.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-button border border-white/10 px-2.5 py-1 font-mono text-[11px] text-muted"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {cert.asset?.pdf ? (
+                  <a
+                    href={cert.asset.pdf}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-6 inline-flex min-h-11 items-center justify-between rounded-button border border-white/15 px-4 font-mono text-[11px] uppercase tracking-[0.14em] text-white transition hover:border-accent hover:text-accent"
+                  >
+                    <span className="inline-flex items-center gap-2">
+                      <FileText
+                        className="h-4 w-4 text-accent"
+                        aria-hidden="true"
+                      />
+                      Open certificate PDF
+                    </span>
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                ) : null}
               </div>
-              <ArrowUpRight
-                className="col-start-2 h-5 w-5 text-secondary transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent sm:col-start-auto sm:justify-self-end"
-                aria-hidden="true"
-              />
-            </a>
+            </article>
           </MotionReveal>
         ))}
       </div>
-
-      <p className="mt-6 font-mono text-xs italic leading-relaxed text-muted">
-        $ verification pdfs attached — click any row
-      </p>
     </section>
   );
 }

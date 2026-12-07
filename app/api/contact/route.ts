@@ -15,10 +15,13 @@ type SendGridError = Error & {
   };
 };
 
+// Note: This in-memory rate limiter is scoped to a single Node.js process.
+// It resets on server restarts and is not shared across multiple instances.
 const rateLimit = new Map<string, RateEntry>();
 const WINDOW_MS = 60 * 60 * 1000;
 const MAX_SUBMISSIONS = 3;
 const MAX_TRACKED_IPS = 5000;
+const MAX_BODY_BYTES = 16 * 1024;
 
 function getClientIp(request: NextRequest) {
   const forwarded = request.headers.get("x-forwarded-for");
@@ -79,15 +82,35 @@ function logMailError(error: unknown) {
     message: mailError?.message,
     code: mailError?.code,
     statusCode: mailError?.response?.statusCode,
-    body: mailError?.response?.body,
   });
 }
 
 export async function POST(request: NextRequest) {
-  const body = (await request.json().catch(() => null)) as Record<
-    string,
-    unknown
-  > | null;
+  const contentLengthHeader = request.headers.get("content-length");
+  if (contentLengthHeader && Number(contentLengthHeader) > MAX_BODY_BYTES) {
+    return NextResponse.json(
+      { error: "Request payload too large." },
+      { status: 413 },
+    );
+  }
+
+  const rawBody = await request.text().catch(() => null);
+  if (rawBody === null || Buffer.byteLength(rawBody, "utf8") > MAX_BODY_BYTES) {
+    return NextResponse.json(
+      { error: "Request payload too large." },
+      { status: 413 },
+    );
+  }
+
+  let body: Record<string, unknown> | null = null;
+  try {
+    const parsed: unknown = JSON.parse(rawBody);
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+      body = parsed as Record<string, unknown>;
+    }
+  } catch {
+    body = null;
+  }
 
   if (!body) {
     return NextResponse.json(
@@ -144,7 +167,7 @@ export async function POST(request: NextRequest) {
   const apiKey = process.env.SENDGRID_API_KEY;
   const contactEmail = process.env.CONTACT_EMAIL;
 
-  if (!apiKey || !contactEmail) {
+  if (!apiKey || !contactEmail || !validator.isEmail(contactEmail)) {
     return NextResponse.json(
       { error: "Contact service is not configured." },
       { status: 503 },

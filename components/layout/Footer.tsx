@@ -7,7 +7,7 @@ import { profile } from "@/lib/data";
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-white/[0.06] bg-background">
+    <footer className="relative overflow-hidden border-t border-white/[0.06] bg-background print:hidden">
       <motion.div
         aria-hidden="true"
         className="absolute left-1/2 top-0 h-px w-full max-w-4xl -translate-x-1/2 bg-accent shadow-[0_0_30px_rgba(74,222,128,0.7)]"
@@ -65,7 +65,9 @@ export function Footer() {
         </div>
         <div className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.06] pt-6 font-mono text-[11px] tracking-[0.14em] text-muted">
           <span>{profile.footer.copyright}</span>
-          <span className="italic">$ uptime 99.98% — latency 12ms</span>
+          <span>
+            {profile.location} · {profile.email}
+          </span>
         </div>
       </div>
     </footer>

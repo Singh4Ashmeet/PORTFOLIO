@@ -62,6 +62,18 @@ export default function ContactPage() {
                 {profile.email}
               </a>
             </div>
+            {profile.phone ? (
+              <div className="border-b border-border py-4 font-mono text-sm">
+                <span className="text-muted">phone</span>
+                <span className="mx-3 text-muted/60">.....</span>
+                <a
+                  href={`tel:${profile.phone.replace(/\s+/g, "")}`}
+                  className="trace-link text-white"
+                >
+                  {profile.phone}
+                </a>
+              </div>
+            ) : null}
             {profile.socials
               .filter((social) => social.href.startsWith("http"))
               .map((social) => (
@@ -90,8 +102,8 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <p className="mt-8 font-mono text-xs italic leading-relaxed text-muted">
-            $ expected response time &lt; 24h — hiring inquiries prioritized
+          <p className="mt-8 font-mono text-xs leading-relaxed text-muted">
+            Direct email is always available if you prefer not to use the form.
           </p>
         </MotionReveal>
       </div>

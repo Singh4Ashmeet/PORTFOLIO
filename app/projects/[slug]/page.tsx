@@ -29,7 +29,7 @@ export function generateMetadata({ params }: ProjectPageProps): Metadata {
       title: `${project.title} - Ashmeet Singh`,
       description: project.description,
       type: "article",
-      images: [{ url: project.image.src }],
+      ...(project.image?.src ? { images: [{ url: project.image.src }] } : {}),
     },
   };
 }

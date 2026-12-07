@@ -1,94 +1,79 @@
 [
   {
     "id": 1,
-    "slug": "guardaxis",
-    "title": "GuardAxis",
-    "subtitle": "AI-Powered Security Platform",
-    "description": "Real-time threat detection with 14+ detectors across 5 attack stages",
-    "tags": ["Python", "FastAPI", "React", "LLMs", "Docker"],
-    "metric": "40% failure impact reduced",
-    "role": "Solo Developer",
-    "timeline": "2024",
-    "image": {
-      "src": "/images/projects/guardaxis-hero.webp",
-      "alt": "GuardAxis security dashboard showing threat scoring, attack stages, and detector status"
-    },
-    "outcomes": [
-      "4-source threat-scoring engine with 14+ detectors spanning recon to exfiltration",
-      "Multi-layer fallback logic cut cascading failure impact by 40%",
-      "Full Docker containerisation + GitHub Actions CI/CD"
-    ],
-    "featured": true,
-    "githubUrl": "#",
-    "demoUrl": null
-  },
-  {
-    "id": 2,
     "slug": "credgen-ai",
-    "title": "CREDGEN AI",
-    "subtitle": "Intelligent Loan Assistant Chatbot",
-    "description": "5-agent orchestration system automating end-to-end loan underwriting",
-    "tags": ["FastAPI", "XGBoost", "PyOD", "Ollama", "PostgreSQL"],
-    "metric": "80% manual effort saved",
-    "role": "Solo Developer",
-    "timeline": "2024",
+    "title": "CREDGEN",
+    "subtitle": "AI Loan Assistant",
+    "description": "Conversational AI loan assistant with Gemini and OpenRouter streaming, asynchronous workflow agents, document validation, and JWT-secured application tracking.",
+    "tags": [
+      "Python",
+      "Flask",
+      "Gemini API",
+      "OpenRouter",
+      "Server-Sent Events"
+    ],
+    "metric": "SSE · Multi-Agent",
+    "role": "Developer",
+    "timeline": "2025",
     "image": {
       "src": "/images/projects/credgen-ai-hero.webp",
-      "alt": "CREDGEN AI underwriting workspace with credit scoring, anomaly review, and loan assistant panels"
+      "alt": "CREDGEN AI Loan Assistant workflow overview"
     },
     "outcomes": [
-      "5-agent orchestration: XGBoost credit scoring + PyOD anomaly detection",
-      "Slashed manual underwriting effort by 80%, processing time by 70%",
-      "Conversational chatbot via Ollama LLM for natural language loan queries"
+      "Developed a conversational loan assistant integrating Gemini and OpenRouter for streamed responses and persistent user sessions.",
+      "Orchestrated asynchronous agents for fraud assessment, underwriting, sales and document processing within the loan application workflow.",
+      "Integrated document validation, EMI calculation, application tracking, JWT authentication and rate limiting."
     ],
     "featured": true,
     "githubUrl": "https://github.com/Singh4Ashmeet/ET_CREDGEN",
     "demoUrl": null
   },
   {
-    "id": 3,
-    "slug": "raid-nexus",
-    "title": "RAID Nexus",
-    "subtitle": "Autonomous Ambulance Dispatch System",
-    "description": "Real-time incident dispatch platform for Indian city ambulance operations",
-    "tags": ["FastAPI", "React", "WebSocket", "Docker", "SQLite"],
-    "metric": "WebSocket live dispatch",
-    "role": "Solo Developer",
+    "id": 2,
+    "slug": "guardrails-2",
+    "title": "GuardRails 2.0",
+    "subtitle": "AI Security Platform",
+    "description": "Multi-stage AI threat detection platform with PII tokenization, deterministic policy rules, multi-turn analysis, Argon2id auth, and encrypted audit evidence.",
+    "tags": ["Python", "FastAPI", "React", "PostgreSQL", "Redis"],
+    "metric": "AI Security Pipeline",
+    "role": "Developer",
     "timeline": "2026",
-    "image": {
-      "src": "/images/projects/raid-nexus-hero.webp",
-      "alt": "RAID Nexus ambulance dispatch command center with incidents, units, routes, and live status"
-    },
     "outcomes": [
-      "React command center backed by FastAPI APIs and WebSocket live updates",
-      "Deterministic AI fallbacks keep dispatch explainability available without optional ML/LLM services",
-      "Docker Compose and start.py keep the frontend, API, and local demo flow reproducible"
+      "Engineered an AI threat detection pipeline combining PII tokenization, programmatic signal extraction, policy rules, multi-turn conversation analysis and LLM classification.",
+      "Implemented Argon2id authentication, human/machine principal separation, SHA-256 session hashing and fail-closed Redis access controls.",
+      "Added hash-chained audit logs, AES-256-GCM evidence encryption, PDF reports, SSE alerts and Splunk/Syslog forwarding."
     ],
     "featured": true,
-    "githubUrl": "https://github.com/Singh4Ashmeet/RAIDS_VIHAN",
+    "githubUrl": "https://github.com/Singh4Ashmeet/GuardRails_2.0",
     "demoUrl": null
   },
   {
-    "id": 4,
-    "slug": "solarai",
-    "title": "SolarAI",
-    "subtitle": "Solar Efficiency Predictor",
-    "description": "AI-powered solar efficiency prediction with sun-path, ROI, and report workflows",
-    "tags": ["Python", "Gradient Boosting", "Three.js", "Open-Meteo"],
-    "metric": "0.995 R2 model score",
-    "role": "Solo Developer",
-    "timeline": "2026",
-    "image": {
-      "src": "/images/projects/solarai-hero.webp",
-      "alt": "SolarAI planning dashboard with solar efficiency prediction, sun path, ROI, and report outputs"
-    },
-    "outcomes": [
-      "Gradient Boosting model uses 33 engineered features for solar efficiency prediction",
-      "Three.js sun-path visualisation, ROI analysis, and PDF reports support planning decisions",
-      "Open-Meteo weather data and material discovery connect site context with photovoltaic scoring"
+    "id": 3,
+    "slug": "stock-broker",
+    "title": "STOCK_BROKER",
+    "subtitle": "Market Data Platform",
+    "description": "Distributed market-data and event-driven backtesting platform uniting a Rust engine, Java Spring Boot API, Python research services, and Next.js frontend via Protobuf.",
+    "tags": [
+      "Rust",
+      "Java 21",
+      "Spring Boot",
+      "Python",
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL",
+      "Redis",
+      "Protobuf"
     ],
-    "featured": false,
-    "githubUrl": "https://github.com/Singh4Ashmeet/solar_updatedd",
+    "metric": "Distributed Market Data",
+    "role": "Developer",
+    "timeline": "2026",
+    "outcomes": [
+      "Architected a distributed platform combining a Rust market-data engine, Java Spring Boot API, Python research services and Next.js frontend through shared Protobuf contracts.",
+      "Integrated Binance WebSocket feeds with order-book gap detection, automatic resynchronization and deterministic event replay.",
+      "Implemented event-driven backtesting with no-lookahead checks, transaction fees, slippage modelling, walk-forward optimization and Deflated Sharpe Ratio analysis."
+    ],
+    "featured": true,
+    "githubUrl": "https://github.com/Singh4Ashmeet/STOCK_BROKER",
     "demoUrl": null
   }
 ]

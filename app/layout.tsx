@@ -26,21 +26,23 @@ export const metadata: Metadata = {
     template: "%s | Ashmeet Singh",
   },
   description:
-    "Backend and AI engineer building production-grade APIs, LLM workflows, and full-stack systems with measurable impact.",
+    "Backend & AI Engineer building conversational AI agents, AI security applications, and distributed market-data platforms.",
   keywords: [
     "Ashmeet Singh",
-    "backend developer",
-    "AI engineer",
+    "Backend & AI Engineer",
+    "Python",
     "FastAPI",
-    "React",
-    "LLM",
+    "Rust",
+    "Spring Boot",
+    "Next.js",
+    "LLM Applications",
     "GTBIT",
     "Delhi",
   ],
   openGraph: {
     title: "Ashmeet Singh - Backend & AI Engineer",
     description:
-      "GuardAxis, CREDGEN AI, and RAID Nexus - production-grade AI systems",
+      "CREDGEN, GuardRails 2.0, and STOCK_BROKER — conversational AI, AI security, and distributed market-data systems.",
     url: "https://portfolio-q952.onrender.com",
     siteName: "Ashmeet Singh",
     locale: "en_IN",
@@ -49,7 +51,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Ashmeet Singh - Backend & AI Engineer",
-    description: "5+ production AI projects | FastAPI | React | LLMs",
+    description:
+      "Backend & AI Engineer — CREDGEN, GuardRails 2.0, and STOCK_BROKER.",
   },
 };
 
@@ -77,14 +80,20 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       name: profile.education.school,
     },
     knowsAbout: [
+      "Python",
       "FastAPI",
-      "React",
-      "LLMs",
+      "Flask",
+      "Rust",
+      "Spring Boot",
+      "LLM Integration",
+      "AI Security",
+      "PostgreSQL",
+      "Redis",
       "Docker",
-      "Machine Learning",
-      "Backend Engineering",
     ],
-    sameAs: profile.socials.map((link) => link.href),
+    sameAs: profile.socials
+      .filter((link) => link.href.startsWith("http"))
+      .map((link) => link.href),
   };
 
   return (

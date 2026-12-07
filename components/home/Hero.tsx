@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Github, Linkedin } from "lucide-react";
 import Link from "next/link";
 import { MagneticWrapper } from "@/components/ui/MagneticWrapper";
 import { profile } from "@/lib/data";
@@ -28,8 +28,11 @@ function RevealLine({
 }
 
 export function Hero() {
+  const github = profile.socials.find((s) => s.label === "GitHub");
+  const linkedin = profile.socials.find((s) => s.label === "LinkedIn");
+
   return (
-    <section className="relative overflow-hidden pt-32 md:pt-40">
+    <section className="relative overflow-hidden border-b border-border pt-32 md:pt-40">
       <div
         aria-hidden="true"
         className="tech-grid-bg absolute inset-0 opacity-60"
@@ -43,12 +46,6 @@ export function Hero() {
           transition={{ delay: 0.1, duration: 0.6 }}
         >
           {profile.name} — {profile.hero.leftLabel} — {profile.location}
-          <motion.span
-            aria-hidden="true"
-            className="ml-2 inline-block h-3.5 w-[7px] translate-y-[2px] bg-accent"
-            animate={{ opacity: [1, 0.15, 1] }}
-            transition={{ duration: 1.1, repeat: Infinity, ease: "linear" }}
-          />
         </motion.p>
 
         <h1 className="display-heading mt-8 max-w-5xl">
@@ -58,15 +55,45 @@ export function Hero() {
           </RevealLine>
         </h1>
 
-        <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,30rem)_auto] lg:items-end lg:justify-between">
-          <motion.p
-            className="max-w-md text-sm leading-[1.85] text-secondary md:text-base"
+        <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,34rem)_auto] lg:items-end lg:justify-between">
+          <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           >
-            {profile.hero.bio}
-          </motion.p>
+            <p className="max-w-xl text-sm leading-[1.85] text-secondary md:text-base">
+              {profile.hero.bio}
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-5 font-mono text-xs uppercase tracking-[0.14em] text-secondary">
+              {github ? (
+                <a
+                  href={github.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="trace-link text-white transition hover:text-accent"
+                >
+                  <Github className="h-4 w-4 text-accent" aria-hidden="true" />
+                  GitHub
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              ) : null}
+              {linkedin ? (
+                <a
+                  href={linkedin.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="trace-link text-white transition hover:text-accent"
+                >
+                  <Linkedin
+                    className="h-4 w-4 text-accent"
+                    aria-hidden="true"
+                  />
+                  LinkedIn
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              ) : null}
+            </div>
+          </motion.div>
 
           <motion.div
             className="flex flex-wrap gap-3"

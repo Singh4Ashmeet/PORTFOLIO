@@ -45,7 +45,7 @@ export default function Image() {
           Backend & AI Engineer
         </div>
         <div style={{ marginTop: 28, color: "#7dd3fc", fontSize: 28 }}>
-          GuardAxis · CREDGEN AI · RAID Nexus
+          CREDGEN · GuardRails 2.0 · STOCK_BROKER
         </div>
       </div>
     </div>,

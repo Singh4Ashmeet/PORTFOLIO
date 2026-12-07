@@ -5,7 +5,7 @@ import { Search, SlidersHorizontal, X } from "lucide-react";
 import { useMemo, useState } from "react";
 import { IndexRow } from "@/components/projects/IndexRow";
 import type { Project } from "@/lib/types";
-import { cn, extractMetricNumber } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
 export function ProjectFilter({
   projects,
@@ -16,7 +16,7 @@ export function ProjectFilter({
 }) {
   const [query, setQuery] = useState("");
   const [activeTags, setActiveTags] = useState<string[]>([]);
-  const [sort, setSort] = useState<"newest" | "impact">("newest");
+  const [sort, setSort] = useState<"featured" | "newest" | "title">("featured");
 
   const visibleProjects = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
@@ -45,11 +45,13 @@ export function ProjectFilter({
         return matchesQuery && matchesTags;
       })
       .sort((a, b) => {
-        if (sort === "impact") {
-          return extractMetricNumber(b.metric) - extractMetricNumber(a.metric);
+        if (sort === "title") {
+          return a.title.localeCompare(b.title);
         }
-
-        return Number(b.timeline) - Number(a.timeline) || a.id - b.id;
+        if (sort === "newest") {
+          return Number(b.timeline) - Number(a.timeline) || a.id - b.id;
+        }
+        return a.id - b.id;
       });
   }, [activeTags, projects, query, sort]);
 
@@ -117,15 +119,14 @@ export function ProjectFilter({
                   type="button"
                   onClick={() => toggleTag(tag)}
                   className={cn(
-                    "min-h-11 rounded-button border px-3 font-mono text-[11px] lowercase tracking-[0.08em] transition",
+                    "min-h-11 rounded-button border px-3 font-mono text-[11px] tracking-[0.06em] transition",
                     active
-                      ? "border-accent/60 text-accent"
-                      : "border-transparent text-secondary hover:text-white",
+                      ? "border-accent/60 bg-accent/10 text-accent"
+                      : "border-white/10 text-secondary hover:border-white/25 hover:text-white",
                   )}
                   aria-pressed={active}
                 >
-                  <span className="text-muted">[</span> {tag}{" "}
-                  <span className="text-muted">]</span>
+                  {tag}
                 </button>
               );
             })}
@@ -144,12 +145,13 @@ export function ProjectFilter({
             <select
               value={sort}
               onChange={(event) =>
-                setSort(event.target.value as "newest" | "impact")
+                setSort(event.target.value as "featured" | "newest" | "title")
               }
-              className="h-12 w-full min-w-[180px] rounded-card bg-transparent pl-11 pr-4 font-mono text-[11px] uppercase tracking-[0.12em] text-secondary outline-none"
+              className="h-12 w-full min-w-[180px] rounded-card bg-background pl-11 pr-4 font-mono text-[11px] uppercase tracking-[0.12em] text-secondary outline-none"
             >
-              <option value="newest">newest</option>
-              <option value="impact">most impactful</option>
+              <option value="featured">featured order</option>
+              <option value="newest">newest first</option>
+              <option value="title">alphabetical</option>
             </select>
           </span>
         </label>
