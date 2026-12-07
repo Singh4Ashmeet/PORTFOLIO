@@ -49,8 +49,8 @@ export function Navbar() {
         className={cn(
           "mx-auto flex h-16 w-full max-w-[1400px] items-center justify-between rounded-card border px-4 backdrop-blur-xl transition duration-300 sm:px-6",
           scrolled
-            ? "border-accent/20 bg-background/88 shadow-[0_12px_70px_rgba(0,0,0,0.45)]"
-            : "border-white/[0.09] bg-background/72",
+            ? "border-white/20 bg-background/90 shadow-[0_12px_50px_rgba(0,0,0,0.55)]"
+            : "border-white/[0.09] bg-background/75",
         )}
         aria-label="Main navigation"
       >
@@ -81,7 +81,7 @@ export function Navbar() {
                 {active ? (
                   <motion.span
                     layoutId="nav-pill"
-                    className="absolute inset-x-3 bottom-0 h-px bg-accent shadow-[0_0_16px_rgba(74,222,128,0.9)]"
+                    className="absolute inset-x-3 bottom-0 h-px bg-white"
                     aria-hidden="true"
                   />
                 ) : null}
@@ -91,10 +91,7 @@ export function Navbar() {
           })}
         </div>
 
-        <div className="hidden items-center gap-4 md:flex">
-          <span className="hidden font-mono text-[11px] uppercase tracking-[0.16em] text-muted xl:block">
-            Portfolio — Vol. 01 — 2026
-          </span>
+        <div className="hidden items-center gap-3 md:flex">
           {profile.socials.map((item) => {
             const Icon =
               socialIcons[item.label as keyof typeof socialIcons] ?? Mail;

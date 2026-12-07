@@ -1,8 +1,10 @@
 import { ArrowLeft, ArrowRight, ExternalLink, Github } from "lucide-react";
 import Link from "next/link";
 import { ArchitectureDiagram } from "@/components/projects/ArchitectureDiagram";
+import { ProjectPreview } from "@/components/projects/ProjectPreview";
 import { MotionReveal } from "@/components/ui/Motion";
 import { SectionLabel } from "@/components/ui/SectionLabel";
+import { TechTag } from "@/components/ui/TechTag";
 import { projects } from "@/lib/data";
 import type { CaseStudy, Project } from "@/lib/types";
 
@@ -37,23 +39,23 @@ export function CaseStudyLayout({
       <MotionReveal>
         <Link
           href="/projects"
-          className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-accent transition hover:text-white"
+          className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-secondary transition hover:text-white"
         >
-          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> index
+          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> All projects
         </Link>
 
         <header className="mt-8 flex flex-wrap items-end gap-x-6 gap-y-4 sm:gap-x-10">
           <span
             aria-hidden="true"
-            className="index-numeral font-mono text-8xl font-extrabold leading-[0.85] tracking-tighter sm:text-[9rem] md:text-[12rem]"
+            className="index-numeral font-mono text-7xl font-extrabold leading-[0.85] tracking-tighter sm:text-8xl md:text-9xl"
           >
             {numeral}
           </span>
-          <div className="min-w-0 pb-2">
-            <h1 className="font-mono text-4xl font-bold uppercase leading-none tracking-tight text-white sm:text-6xl md:text-7xl">
+          <div className="min-w-0 pb-1">
+            <h1 className="text-4xl font-bold tracking-tight text-white sm:text-6xl">
               {project.title}
             </h1>
-            <p className="mt-3 max-w-2xl font-mono text-sm leading-relaxed text-secondary sm:text-base">
+            <p className="mt-3 max-w-2xl text-base leading-relaxed text-secondary sm:text-lg">
               {project.subtitle}
             </p>
           </div>
@@ -62,28 +64,35 @@ export function CaseStudyLayout({
         <div className="mt-10 border-y border-border sm:grid sm:grid-cols-3">
           <MetaCell label="role" value={project.role} />
           <MetaCell label="timeline" value={project.timeline} />
-          <MetaCell label="stack" value={project.tags.join(" · ")} />
+          <MetaCell label="domain" value={project.metric} />
         </div>
+
+        <ProjectPreview
+          project={project}
+          className="mt-10 aspect-[16/9] max-h-[420px] w-full"
+        />
       </MotionReveal>
 
-      <div className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-16">
+      <div className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-16">
         <MotionReveal className="grid gap-12">
           <section>
-            <SectionLabel>{">"} problem</SectionLabel>
-            <p className="mt-4 max-w-3xl font-mono text-sm leading-[1.9] text-secondary md:text-base">
+            <SectionLabel>Problem</SectionLabel>
+            <p className="mt-4 max-w-3xl text-base leading-[1.85] text-secondary">
               {caseStudy.problem}
             </p>
           </section>
 
           <section>
-            <SectionLabel>{">"} outcomes</SectionLabel>
+            <SectionLabel>Key Outcomes</SectionLabel>
             <div className="mt-2 max-w-3xl">
               {project.outcomes.map((outcome) => (
                 <p
                   key={outcome}
-                  className="border-b border-border py-4 font-mono text-sm leading-[1.8] text-white md:text-base"
+                  className="border-b border-border py-4 text-sm leading-[1.8] text-white md:text-base"
                 >
-                  <span className="mr-3 font-bold text-accent">+</span>
+                  <span className="mr-3 font-mono font-bold text-secondary">
+                    +
+                  </span>
                   {outcome}
                 </p>
               ))}
@@ -91,16 +100,16 @@ export function CaseStudyLayout({
           </section>
 
           <section>
-            <SectionLabel>{">"} architecture</SectionLabel>
+            <SectionLabel>Architecture</SectionLabel>
             <ArchitectureDiagram
               slug={project.slug}
               architecture={caseStudy.architecture}
             />
-            <ul className="mt-5 grid gap-3">
+            <ul className="mt-6 grid gap-3">
               {caseStudy.architecture.map((item) => (
                 <li
                   key={item}
-                  className="border-l border-accent/60 pl-4 text-sm leading-[1.8] text-secondary"
+                  className="border-l border-white/30 pl-4 text-sm leading-[1.8] text-secondary"
                 >
                   {item}
                 </li>
@@ -109,7 +118,7 @@ export function CaseStudyLayout({
           </section>
 
           <section>
-            <SectionLabel>{">"} key decisions</SectionLabel>
+            <SectionLabel>Engineering Decisions</SectionLabel>
             <div className="mt-2 max-w-3xl">
               {caseStudy.decisions.map((item) => (
                 <p
@@ -123,30 +132,32 @@ export function CaseStudyLayout({
           </section>
 
           <section>
-            <SectionLabel>{">"} code</SectionLabel>
-            <pre className="mt-4 overflow-x-auto border-l-2 border-accent bg-panel p-6 font-mono text-xs leading-7 text-secondary">
+            <SectionLabel>Interface Snapshot</SectionLabel>
+            <pre className="mt-4 overflow-x-auto rounded-panel border border-white/10 bg-panel p-6 font-mono text-xs leading-7 text-secondary">
               <code>{caseStudy.codeSnippet}</code>
             </pre>
           </section>
         </MotionReveal>
 
         <aside className="lg:sticky lg:top-24 lg:self-start">
-          <MotionReveal className="border-t-2 border-accent pt-5">
-            <SectionLabel>domain</SectionLabel>
-            <p className="mt-3 font-mono text-xl font-bold uppercase tracking-tight text-accent">
-              {project.metric}
-            </p>
+          <MotionReveal className="editorial-card p-6">
+            <SectionLabel>Technology Stack</SectionLabel>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {project.tags.map((tag) => (
+                <TechTag key={tag}>{tag}</TechTag>
+              ))}
+            </div>
 
             <div className="mt-8 border-t border-border pt-5">
-              <SectionLabel>links</SectionLabel>
+              <SectionLabel>Repository</SectionLabel>
               <div className="mt-4 grid gap-3">
                 <a
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center justify-between rounded-button border border-white/10 px-4 font-mono text-[11px] uppercase tracking-[1.5px] text-secondary transition hover:border-accent/40 hover:text-white"
+                  className="inline-flex min-h-11 items-center justify-between rounded-button bg-white px-5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-background transition hover:bg-secondary"
                 >
-                  view repository{" "}
+                  View on GitHub
                   <Github className="h-4 w-4" aria-hidden="true" />
                 </a>
                 {project.demoUrl ? (
@@ -154,9 +165,9 @@ export function CaseStudyLayout({
                     href={project.demoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center justify-between rounded-button border border-accent/35 bg-accent/10 px-4 font-mono text-[11px] uppercase tracking-[1.5px] text-accent transition hover:bg-accent hover:text-background"
+                    className="inline-flex min-h-11 items-center justify-between rounded-button border border-white/20 px-5 font-mono text-[11px] uppercase tracking-[0.14em] text-white transition hover:border-white/50"
                   >
-                    live deployment{" "}
+                    Live Deployment
                     <ExternalLink className="h-4 w-4" aria-hidden="true" />
                   </a>
                 ) : null}
@@ -164,7 +175,7 @@ export function CaseStudyLayout({
             </div>
 
             <div className="mt-8 border-t border-border pt-5">
-              <SectionLabel>context</SectionLabel>
+              <SectionLabel>Summary</SectionLabel>
               <p className="mt-3 text-sm leading-[1.8] text-secondary">
                 {project.description}
               </p>
@@ -182,7 +193,7 @@ export function CaseStudyLayout({
           className="group inline-flex items-center gap-2 text-secondary transition hover:text-white"
         >
           <ArrowLeft
-            className="h-4 w-4 text-accent transition group-hover:-translate-x-1"
+            className="h-4 w-4 text-white transition group-hover:-translate-x-1"
             aria-hidden="true"
           />
           {String(projects.indexOf(previous) + 1).padStart(2, "0")}{" "}
@@ -194,7 +205,7 @@ export function CaseStudyLayout({
         >
           {String(projects.indexOf(next) + 1).padStart(2, "0")} {next.title}
           <ArrowRight
-            className="h-4 w-4 text-accent transition group-hover:translate-x-1"
+            className="h-4 w-4 text-white transition group-hover:translate-x-1"
             aria-hidden="true"
           />
         </Link>

@@ -136,14 +136,13 @@ export function ContactForm() {
         type="submit"
         aria-busy={loading}
         className={cn(
-          "mt-10 inline-flex min-h-12 items-center justify-center gap-3 rounded-button border px-6 font-mono text-[12px] font-bold uppercase tracking-[0.16em] transition active:scale-[0.97] disabled:pointer-events-none disabled:opacity-60",
+          "mt-10 inline-flex min-h-12 items-center justify-center gap-3 rounded-button border px-7 font-mono text-[12px] font-bold uppercase tracking-[0.14em] transition active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60",
           isSuccess
-            ? "border-accent/45 bg-accent/10 text-accent"
-            : "border-accent bg-accent text-background hover:bg-transparent hover:text-accent",
+            ? "border-white/40 bg-white/10 text-white"
+            : "border-white bg-white text-background hover:bg-secondary",
         )}
         disabled={loading}
       >
-        <span className="shimmer-line absolute inset-x-0 top-0 h-px" />
         {loading ? (
           <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
         ) : isSuccess ? (

@@ -18,11 +18,11 @@ export function AchievementBadge() {
       <article className="relative border-y border-border py-10">
         <SectionLabel>{">"} achievement</SectionLabel>
         <motion.div
-          className="mt-7 grid h-14 w-14 place-items-center rounded-card border border-accent/30 bg-accent/10 text-accent"
-          initial={{ scale: 0.4, rotate: -12, opacity: 0 }}
-          whileInView={{ scale: 1, rotate: 0, opacity: 1 }}
+          className="mt-7 grid h-14 w-14 place-items-center rounded-panel border border-white/15 bg-white/[0.04] text-white"
+          initial={{ scale: 0.85, opacity: 0 }}
+          whileInView={{ scale: 1, opacity: 1 }}
           viewport={{ once: true, amount: 0.6 }}
-          transition={{ type: "spring", stiffness: 320, damping: 18 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
         >
           <Award className="h-6 w-6" aria-hidden="true" />
         </motion.div>

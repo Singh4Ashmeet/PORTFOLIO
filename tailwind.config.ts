@@ -20,14 +20,15 @@ const config: Config = {
         success: "var(--color-success)",
         border: "var(--color-border)",
         "border-hover": "var(--color-border-hover)",
-        white: "#e4f0e6",
+        white: "#ffffff",
       },
       borderRadius: {
-        button: "2px",
-        card: "4px",
+        button: "9999px",
+        card: "16px",
+        panel: "12px",
       },
       fontFamily: {
-        sans: ["var(--font-jetbrains)", "ui-monospace", "monospace"],
+        sans: ["var(--font-sans)", "system-ui", "-apple-system", "sans-serif"],
         mono: ["var(--font-jetbrains)", "ui-monospace", "monospace"],
       },
       transitionTimingFunction: {
