@@ -1,34 +1,9 @@
 import type { Metadata } from "next";
-import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { SkillsShowcase } from "@/components/home/SkillsShowcase";
-import { MotionReveal } from "@/components/ui/Motion";
+import { ArrowUpRight } from "lucide-react";
+import { skills } from "@/lib/data";
 
-export const metadata: Metadata = {
-  title: "Skills",
-  description:
-    "Programming languages, AI/ML frameworks, backend development, databases, and tooling used by Ashmeet Singh.",
-};
+export const metadata: Metadata = { title: "Technical Index", description: "A visual index of Ashmeet Singh's engineering tools and technologies." };
+const descriptions: Record<string, string> = { "Programming Languages": "The materials I use to shape a system.", "AI / Machine Learning": "Models, agents, and the connective tissue between them.", "Backend Development": "Protocols and services built for useful complexity.", Databases: "Where state becomes a product decision.", "Tools and Technologies": "The working surface around the code." };
 
-export default function SkillsPage() {
-  return (
-    <div className="pt-12">
-      <SkillsShowcase />
-      <section className="container-page py-16">
-        <MotionReveal className="flex flex-wrap items-center justify-between gap-6 border-b border-border pb-10">
-          <p className="max-w-xl text-sm leading-[1.8] text-secondary">
-            Explore how these technologies are applied across conversational AI,
-            AI security, and distributed market-data systems.
-          </p>
-          <Link
-            href="/projects"
-            className="inline-flex min-h-12 items-center gap-2.5 rounded-button bg-white px-7 font-mono text-[12px] font-bold uppercase tracking-[0.14em] text-background transition hover:bg-accent hover:text-white"
-          >
-            View Projects
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </MotionReveal>
-      </section>
-    </div>
-  );
-}
+export default function SkillsPage() { return <div className="editorial-page skills-page"><header className="page-intro skills-intro"><p className="kicker">INDEX / 02</p><h1>Tools of<br /><em>the trade.</em></h1><p className="intro-copy">Not a scorecard. A living catalogue of the languages, frameworks, and systems I reach for when the problem is worth solving properly.</p></header><div className="skill-index">{Object.entries(skills).map(([category, items], index) => <section className="skill-row" key={category}><div className="skill-heading"><span>0{index + 1}</span><h2>{category}</h2><p>{descriptions[category]}</p></div><div className="skill-list">{items.map((item) => <Link href="/projects" key={item}>{item}<ArrowUpRight size={13} /></Link>)}</div></section>)}</div></div>; }
