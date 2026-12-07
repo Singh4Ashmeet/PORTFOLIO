@@ -64,6 +64,10 @@ export default function ProjectsPage() {
                 src={project.image?.src ?? "/ashmeet.webp"}
                 alt={project.image?.alt ?? project.title}
                 fill
+                priority={index === 0}
+                loading="eager"
+                placeholder={project.image?.blurDataUrl ? "blur" : "empty"}
+                blurDataURL={project.image?.blurDataUrl}
                 sizes="(max-width: 900px) 100vw, 62vw"
               />
               <span>OPEN PROJECT ↗</span>
