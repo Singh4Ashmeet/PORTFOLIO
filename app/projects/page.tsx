@@ -66,6 +66,7 @@ export default function ProjectsPage() {
                 fill
                 priority={index === 0}
                 loading="eager"
+                unoptimized
                 placeholder={project.image?.blurDataUrl ? "blur" : "empty"}
                 blurDataURL={project.image?.blurDataUrl}
                 sizes="(max-width: 900px) 100vw, 62vw"

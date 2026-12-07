@@ -42,6 +42,7 @@ export function ProjectPreview({
           fill
           priority={priority}
           loading={priority ? undefined : "lazy"}
+          unoptimized
           quality={variant === "thumbnail" ? 80 : 85}
           placeholder="blur"
           blurDataURL={placeholderBlur}
