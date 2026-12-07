@@ -72,6 +72,7 @@ export function CaseStudyLayout({
 
         <ProjectPreview
           project={project}
+          variant="full"
           priority
           className="mt-10 aspect-[16/9] w-full"
         />

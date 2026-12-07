@@ -108,12 +108,14 @@ export function Hero() {
             <div className="relative overflow-hidden rounded-panel border border-white/15 bg-surface p-2 shadow-[0_24px_80px_rgba(0,0,0,0.7)]">
               <div className="relative aspect-[4/5] max-h-[38vh] w-full overflow-hidden rounded-panel bg-card lg:max-h-[46vh]">
                 <Image
-                  src="/ashmeet.jpg"
+                  src="/ashmeet.webp"
                   alt="Portrait of Ashmeet Singh"
-                  width={490}
-                  height={540}
-                  quality={95}
+                  width={492}
+                  height={538}
+                  quality={85}
                   priority
+                  placeholder="blur"
+                  blurDataURL="data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAADwBACdASoWABgAPt1kqU+opaOiKAqpEBuJagCo9A+D6RdkRKnQa1H7x1i275Q1e2QA/vQy1/Shi2Nju3cimuN0X3BSxn2AYIIP7hcFN05YWc0Ii/n6PKzXBitGFvTDGeyokrJmHMsAT1M1rdoAstsffJs/vwMZu7//gzV1dj5aPCzQiH06TA2qHa9Evt2X0J4eUyfYFHSRw3rxBOn3DYAA"
                   sizes="(max-width: 1024px) 270px, 345px"
                   className="h-full w-full object-cover object-top grayscale-[35%] contrast-[1.08]"
                 />

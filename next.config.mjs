@@ -53,6 +53,14 @@ const nextConfig = {
         headers: immutableAssetHeaders,
       },
       {
+        source: "/projects/:file([^/]+\\.(?:webp|jpg|png))",
+        headers: immutableAssetHeaders,
+      },
+      {
+        source: "/ashmeet.webp",
+        headers: immutableAssetHeaders,
+      },
+      {
         // Placeholder portrait — refreshable daily until the final image lands
         source: "/ashmeet.jpg",
         headers: [

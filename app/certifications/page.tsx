@@ -35,6 +35,8 @@ export default function CertificationsPage() {
                     src={cert.asset.image}
                     alt={`${cert.title} certificate from ${cert.issuer}`}
                     fill
+                    loading="lazy"
+                    quality={82}
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     className="object-cover object-top transition duration-500 hover:scale-[1.02]"
                   />

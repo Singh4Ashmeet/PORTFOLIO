@@ -104,18 +104,22 @@ export function EngineeringPrinciples() {
           <div className="order-2 grid grid-cols-2 gap-4 lg:order-1">
             <div className="group relative aspect-[4/3] overflow-hidden rounded-panel border border-white/15 bg-card">
               <Image
-                src="/projects/credgen-ai-preview.jpg"
+                src="/projects/credgen-ai-thumb.webp"
                 alt="CREDGEN conversational AI loan assistant interface preview"
                 fill
+                loading="lazy"
+                quality={80}
                 sizes="(max-width: 1024px) 50vw, 280px"
                 className="object-cover object-left-top transition duration-500 group-hover:scale-[1.04]"
               />
             </div>
             <div className="group relative mt-6 aspect-[4/3] overflow-hidden rounded-panel border border-accent/30 bg-card">
               <Image
-                src="/projects/stock-broker-preview.jpg"
+                src="/projects/stock-broker-thumb.webp"
                 alt="STOCK_BROKER market data chart and order-book preview"
                 fill
+                loading="lazy"
+                quality={80}
                 sizes="(max-width: 1024px) 50vw, 280px"
                 className="object-cover object-left-top transition duration-500 group-hover:scale-[1.04]"
               />

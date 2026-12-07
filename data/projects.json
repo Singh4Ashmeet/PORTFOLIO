@@ -16,7 +16,9 @@
     "role": "Developer",
     "timeline": "2025",
     "image": {
-      "src": "/projects/credgen-ai-preview.jpg",
+      "src": "/projects/credgen-ai-preview.webp",
+      "thumbnail": "/projects/credgen-ai-thumb.webp",
+      "blurDataUrl": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADQAwCdASoYAA0APt1apkyopSOiMAgBEBuJaQAAYcxMpqSkRNnjCHAA/vD7lvj1atIdrOwbZHNVM6fyAOsQ+XSt8rzNtzzoxBo9wEanSCrvKBwGjMThwlfSJeAAAA==",
       "alt": "CREDGEN AI Loan Assistant interface mockup showing SSE conversational chat, 4-step loan workflow, EMI calculator, and document upload verification"
     },
     "outcomes": [
@@ -39,7 +41,9 @@
     "role": "Developer",
     "timeline": "2026",
     "image": {
-      "src": "/projects/guardrails-2-preview.jpg",
+      "src": "/projects/guardrails-2-preview.webp",
+      "thumbnail": "/projects/guardrails-2-thumb.webp",
+      "blurDataUrl": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACQAwCdASoYAA0APt1apkyopSOiMAgBEBuJaUwAADc6OmKm/ksAAP7wngt5kEx8IDx3Nlr1fhZ6111XbupdW9QQHSvZSmPNtXrLI/++oXuxReFah116oQAA",
       "alt": "GuardRails 2.0 AI Security Platform console mockup showing multi-stage detection pipeline, AES-256-GCM alert queue, hash-chained audit logs, and Argon2id/Redis telemetry"
     },
     "outcomes": [
@@ -72,7 +76,9 @@
     "role": "Developer",
     "timeline": "2026",
     "image": {
-      "src": "/projects/stock-broker-preview.jpg",
+      "src": "/projects/stock-broker-preview.webp",
+      "thumbnail": "/projects/stock-broker-thumb.webp",
+      "blurDataUrl": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAABQAwCdASoYAA0APt1apkyopSOiMAgBEBuJaQAAYf+0TRCMYAD+8PhL2N86O09aCioocJ2a1CBoOSopEk9CuwH/TUvKMPWMwXAeMaYnksyRdl/Udk9nisiXgAA=",
       "alt": "STOCK_BROKER Market Data Platform interface mockup showing candlestick and order-book depth chart, Rust/Protobuf/Spring Boot/Python architecture, and event-driven backtesting"
     },
     "outcomes": [

@@ -4,7 +4,7 @@
     "issuer": "Microsoft × UpGrad",
     "displayYear": "2024",
     "asset": {
-      "image": "/images/certificates/generative-ai-foundations.png",
+      "image": "/images/certificates/generative-ai-foundations.webp",
       "pdf": "/certificates/generative-ai-foundations.pdf"
     },
     "description": "Foundations of generative AI, transformer models, and applied AI workflows.",
@@ -14,7 +14,7 @@
     "title": "Power BI Data Analytics",
     "issuer": "Newton School",
     "asset": {
-      "image": "/images/certificates/power-bi-data-analytics.png",
+      "image": "/images/certificates/power-bi-data-analytics.webp",
       "pdf": "/certificates/power-bi-data-analytics.pdf"
     },
     "description": "Data visualization, dashboards, and analytics fundamentals using Power BI.",
@@ -25,7 +25,7 @@
     "issuer": "IBM",
     "displayYear": "2024",
     "asset": {
-      "image": "/images/certificates/python-for-data-science-ibm.png",
+      "image": "/images/certificates/python-for-data-science-ibm.webp",
       "pdf": "/certificates/python-for-data-science-ibm.pdf"
     },
     "description": "Python fundamentals, data analysis, visualization, and machine learning basics.",

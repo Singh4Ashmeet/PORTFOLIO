@@ -73,6 +73,8 @@ export type Project = {
   timeline: string;
   image?: {
     src: string;
+    thumbnail?: string;
+    blurDataUrl?: string;
     alt: string;
   };
   outcomes: string[];
