@@ -1,10 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import {
-  JetBrains_Mono,
-  Playfair_Display,
-  Plus_Jakarta_Sans,
-} from "next/font/google";
 import Script from "next/script";
 import { CommandPalette } from "@/components/layout/CommandPalette";
 import { Footer } from "@/components/layout/Footer";
@@ -15,28 +10,6 @@ import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { profile } from "@/lib/data";
 import "@/app/globals.css";
 import "lenis/dist/lenis.css";
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-editorial",
-  weight: ["500", "600", "700"],
-});
-
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-sans",
-  weight: ["400", "500", "600", "700", "800"],
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-jetbrains",
-  weight: ["400", "500", "700", "800"],
-  style: ["normal", "italic"],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://portfolio-q952.onrender.com"),
@@ -119,10 +92,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   };
 
   return (
-    <html
-      lang="en"
-      className={`${playfair.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
-    >
+    <html lang="en">
       <body>
         <SiteProviders>
           <Script id="person-schema" type="application/ld+json">
