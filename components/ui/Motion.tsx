@@ -29,7 +29,7 @@ export function MotionReveal({
   return (
     <Component
       className={className}
-      initial="hidden"
+      initial={false}
       whileInView="visible"
       variants={revealUp}
       viewport={{ once: true, amount }}

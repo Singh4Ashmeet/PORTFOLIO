@@ -35,7 +35,7 @@ export function CaseStudyLayout({
   const next = projects[(index + 1) % projects.length];
 
   return (
-    <article className="container-page section-y pt-28 md:pt-32">
+    <article className="case-study-page container-page section-y pt-28 md:pt-32">
       <MotionReveal>
         <Link
           href="/projects"

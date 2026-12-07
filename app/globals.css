@@ -805,6 +805,28 @@ body {
     font-size: clamp(3.35rem, 16.5vw, 6rem);
     overflow-wrap: anywhere;
   }
+
+  .case-study-page,
+  .case-study-page > *,
+  .case-study-page .grid,
+  .case-study-page section,
+  .case-study-page aside {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .case-study-page p,
+  .case-study-page li,
+  .case-study-page h1,
+  .case-study-page h2 {
+    overflow-wrap: anywhere;
+  }
+
+  .case-study-page pre {
+    max-width: 100%;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
 }
 
 @media (max-width: 800px) {
