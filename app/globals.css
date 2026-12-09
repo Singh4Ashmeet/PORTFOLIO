@@ -459,7 +459,7 @@ body {
 .project-story {
   position: relative;
   display: grid;
-  grid-template-columns: 8rem minmax(15rem, 0.8fr) minmax(22rem, 1.5fr);
+  grid-template-columns: minmax(10rem, 0.75fr) minmax(0, 0.8fr) minmax(0, 1.5fr);
   gap: 3rem;
   align-items: end;
   min-height: 76vh;
@@ -480,6 +480,7 @@ body {
 }
 .project-number {
   align-self: start;
+  min-width: 0;
   font-family: var(--font-sans);
   font-size: clamp(6rem, 12vw, 13rem);
   font-weight: 800;
@@ -538,6 +539,39 @@ body {
   min-height: 0;
   overflow: hidden;
   background: #20201e;
+}
+
+/* Keep the oversized index numeral from intruding into project copy when the
+   three-column layout no longer has enough room for all three columns. */
+@media (max-width: 1100px) {
+  .project-story,
+  .project-story:nth-child(even) {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.8rem;
+    min-height: auto;
+    padding: 5rem 0;
+  }
+
+  .project-story:nth-child(even) .project-number,
+  .project-story:nth-child(even) .project-copy,
+  .project-story:nth-child(even) .project-visual {
+    order: initial;
+  }
+
+  .project-number {
+    font-size: clamp(6rem, 16vw, 10rem);
+  }
+
+  .project-copy {
+    order: 2;
+  }
+
+  .project-visual {
+    min-height: 19rem;
+    order: 3;
+  }
 }
 .project-visual img {
   object-fit: contain;
