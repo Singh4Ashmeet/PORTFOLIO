@@ -58,7 +58,7 @@
   {
     "id": 3,
     "slug": "stock-broker",
-    "title": "STOCK_BROKER",
+    "title": "STOCK BROKER",
     "subtitle": "Market Data Platform",
     "description": "Distributed market-data and event-driven backtesting platform uniting a Rust engine, Java Spring Boot API, Python research services, and Next.js frontend via Protobuf.",
     "tags": [
@@ -79,7 +79,7 @@
       "src": "/projects/stock-broker-preview.webp",
       "thumbnail": "/projects/stock-broker-thumb.webp",
       "blurDataUrl": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAABQAwCdASoYAA0APt1apkyopSOiMAgBEBuJaQAAYf+0TRCMYAD+8PhL2N86O09aCioocJ2a1CBoOSopEk9CuwH/TUvKMPWMwXAeMaYnksyRdl/Udk9nisiXgAA=",
-      "alt": "STOCK_BROKER Market Data Platform interface mockup showing candlestick and order-book depth chart, Rust/Protobuf/Spring Boot/Python architecture, and event-driven backtesting"
+      "alt": "STOCK BROKER Market Data Platform interface mockup showing candlestick and order-book depth chart, Rust/Protobuf/Spring Boot/Python architecture, and event-driven backtesting"
     },
     "outcomes": [
       "Architected a distributed platform combining a Rust market-data engine, Java Spring Boot API, Python research services and Next.js frontend through shared Protobuf contracts.",

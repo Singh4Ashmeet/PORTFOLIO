@@ -116,7 +116,7 @@ export function EngineeringPrinciples() {
             <div className="group relative mt-6 aspect-[4/3] overflow-hidden rounded-panel border border-accent/30 bg-card">
               <Image
                 src="/projects/stock-broker-thumb.webp"
-                alt="STOCK_BROKER market data chart and order-book preview"
+                alt="STOCK BROKER market data chart and order-book preview"
                 fill
                 loading="lazy"
                 quality={80}

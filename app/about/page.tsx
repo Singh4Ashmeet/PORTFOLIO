@@ -64,7 +64,7 @@ export default function AboutPage() {
         <span className="section-mark">03 / THE JOURNEY</span>
         <div className="timeline">
           <div>
-            <strong>2025—29</strong>
+            <strong>2025 - 29</strong>
             <p>
               {profile.education.degree}
               <br />

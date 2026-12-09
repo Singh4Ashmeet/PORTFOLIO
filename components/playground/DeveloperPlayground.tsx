@@ -65,7 +65,7 @@ const endpointPresets: EndpointPreset[] = [
   },
   {
     id: "stock-broker",
-    project: "STOCK_BROKER",
+    project: "STOCK BROKER",
     method: "GET",
     path: "/api/market/orderbook-status",
     summary:
@@ -166,7 +166,7 @@ const architectures: Record<string, { title: string; nodes: ArchNode[] }> = {
     ],
   },
   "stock-broker": {
-    title: "STOCK_BROKER — Market Data Platform",
+    title: "STOCK BROKER — Market Data Platform",
     nodes: [
       {
         id: "rust",
@@ -313,7 +313,7 @@ function runSimulatedApi(
     body: JSON.stringify(
       {
         simulated: true,
-        service: "STOCK_BROKER (Simulated)",
+        service: "STOCK BROKER (Simulated)",
         symbol: String(parsed.symbol ?? "BTCUSDT"),
         gapDetected,
         action: gapDetected
@@ -422,7 +422,7 @@ export function DeveloperPlayground() {
         <p className="mt-4 max-w-2xl text-sm leading-[1.8] text-secondary md:text-base">
           Interactive simulations of my backend APIs, multi-service architecture
           topologies, and real-time WebSocket / SSE event flows from CREDGEN,
-          GuardRails 2.0, and STOCK_BROKER.
+          GuardRails 2.0, and STOCK BROKER.
         </p>
       </div>
 
@@ -710,7 +710,7 @@ export function DeveloperPlayground() {
                     : "border-border text-secondary hover:text-white"
                 }`}
               >
-                STOCK_BROKER · Binance WS
+                STOCK BROKER · Binance WS
               </button>
               <button
                 type="button"

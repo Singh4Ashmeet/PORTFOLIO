@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Ashmeet Singh - Backend & AI Engineer",
     description:
-      "CREDGEN, GuardRails 2.0, and STOCK_BROKER — conversational AI, AI security, and distributed market-data systems.",
+      "CREDGEN, GuardRails 2.0, and STOCK BROKER — conversational AI, AI security, and distributed market-data systems.",
     url: "https://portfolio-q952.onrender.com",
     siteName: "Ashmeet Singh",
     locale: "en_IN",
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Ashmeet Singh - Backend & AI Engineer",
     description:
-      "Backend & AI Engineer — CREDGEN, GuardRails 2.0, and STOCK_BROKER.",
+      "Backend & AI Engineer — CREDGEN, GuardRails 2.0, and STOCK BROKER.",
   },
 };
 
